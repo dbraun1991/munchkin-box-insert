@@ -6,8 +6,9 @@ verstaut. Mit Druckdateien (STL) und editierbaren Quellmodellen.
 
 ## Stand
 
-Noch kein Modell. Maße, Kartenmengen und das CAD-Werkzeug sind offen, siehe
-[Idee 0001](docs/ideas/0001-kartenhalter-fuer-die-box.md).
+Modell, STL-Dateien und Selbsttest sind fertig; gedruckt ist noch nichts. Die Trennwand greift in
+einen Zahn des Rasters und ist 3,2 mm dick ([ADR 0009](docs/adrs/0009-divider-one-tooth-min-thickness.md)).
+Ansicht: [docs/images/insert.png](docs/images/insert.png).
 
 ## Drucken
 
@@ -49,8 +50,13 @@ tests/check.sh
 ```
 README.md      — dieser Überblick
 AGENTS.md      — Regeln für KI-Agenten (englisch)
-docs/ideas/    — Ideen-Backlog für den Runner
+src/           — OpenSCAD-Modell: params.scad (alle Maße), Einsatz, Trennwand
+stl/           — druckfertige Dateien, aus src/ erzeugt
+tests/         — Selbsttest (check.sh)
+docs/sketches/ — Wegwerf-Skizzen, nicht das Modell
+docs/images/   — Bilder und Renderings
 docs/adrs/     — Entscheidungen (englisch)
+docs/ideas/    — Ideen-Backlog für den Runner
 ```
 
 ## Ideen und Runner

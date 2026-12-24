@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0004](0004-readme-stand-und-aufbau-aktualisieren.md) | README „Stand“ und „Aufbau“ nach dem Modell aktualisieren | 4 | nach 0007 |
 
 ## In Arbeit
 
@@ -95,6 +94,7 @@ flowchart TD
 | [0006](0006-trennwand-ein-zahn-3-2-mm.md) | Trennwand 3,2 mm, ein Zahn; parallel + Fischgrät entfernen | 8 | 2026-12-23 · Dicke 3,2 + 2 asserts, 2-Zacken/Fischgrät raus, `stl/divider.stl`, Selbsttest grün |
 | [0007](0007-modell-aufteilen-params.md) | Modell aufteilen: Einsatz und Trennwand einzeln, gemeinsame params.scad | 7 | 2026-12-23 · `src/params.scad`, `common.scad`, `insert.scad`, `divider.scad`; alte Datei weg, STL byte-gleich, Selbsttest grün |
 | [0005](0005-selbsttest-passprobe-trennwand.md) | Selbsttest: Passprobe Trennwand im Raster | 6 | 2026-12-23 · `tests/fit_probe.scad` + Abschnitt 3 in `check.sh`: Passprobe, Gegenprobe ±1 mm, Karten-Probe; grün in 39 s |
+| [0004](0004-readme-stand-und-aufbau-aktualisieren.md) | README „Stand“ und „Aufbau“ nach dem Modell aktualisieren | 4 | 2026-12-23 · README „Stand“ (fertig, nicht gedruckt, ADR 0009, Bild) und „Aufbau“ (src, stl, tests, sketches, images) |
 
 ## Verworfen
 

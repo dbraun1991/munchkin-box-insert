@@ -1,6 +1,6 @@
 # 0004: README „Stand“ und „Aufbau“ nach dem Modell aktualisieren
 
-Status: Agent Ready · Value: 4 · Stand: 2026-12-23
+Status: Umgesetzt · Value: 4 · Stand: 2026-12-23
 Quelle: Runner, 2026-12-23, bei Idee 0001
 Berührt: README.md
 Konflikte: –
@@ -25,4 +25,12 @@ Hängt ab von: Idee 0001, Idee 0007 (damit „Aufbau“ die neuen src-Dateien ke
 
 ## Umsetzung
 
-(trägt der Runner ein)
+2026-12-23 (Runner):
+
+- `README.md`, „Stand“: Modell, STLs und Selbsttest fertig, noch nicht gedruckt; Trennwand greift in
+  einen Zahn, 3,2 mm dick, Link auf ADR 0009; Link auf `docs/images/insert.png`.
+- `README.md`, „Aufbau“: neue Zeilen für `src/`, `stl/`, `tests/`, `docs/sketches/` (Wegwerf-Skizzen,
+  nicht das Modell), `docs/images/`; `docs/adrs/` und `docs/ideas/` bleiben (Reihenfolge angepasst).
+- Prüfung: `git diff README.md` zeigt nur die Abschnitte „Stand“ und „Aufbau“; Link-Ziele
+  `docs/images/insert.png` und `docs/adrs/0009-…` existieren. Selbsttest `tests/check.sh` grün.
+- Nicht geprüft: Darstellung auf GitHub (Markdown nur lokal gelesen).
