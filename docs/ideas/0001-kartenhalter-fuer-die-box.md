@@ -27,6 +27,11 @@ Hängt ab von: –
   3 Wände ≈ 182 mm ≤ 184 mm), Karten stehen quer zur Länge hintereinander, je Schacht ca. 125 mm
   Stapeltiefe, zusammen ca. 250 mm, genug für ca. 500 Karten. Alternative: ein Schacht quer
   (87 mm entlang der 131 mm), ca. 175 mm Stapeltiefe, dazu ein 40 mm breiter Streifen für Würfel o. Ä.
+- **Konzeptskizze** (Hauptsitzung, 2026-12-23, nur zur Einschätzung, nicht das Projektmodell):
+  [Quelle](../sketches/0001-konzeptskizze.scad) · [schräg](../images/konzeptskizze-iso.png) ·
+  [oben](../images/konzeptskizze-oben.png). Einsatz 182 × 129 × 42 mm, zwei Schächte 88 × 125 mm,
+  Wände 2 mm, Wandhöhe 40 mm (≈ 71 % von 56 mm), Griffmulden vorn/hinten 29 mm breit bis 12 mm über
+  Boden. Kapazität ca. 250 mm ≈ 830 Karten à 0,3 mm; geschätzt ca. 500 Karten → knapp die Hälfte frei.
 
 - **[Vorschlag]** Getrennte Fächer für Tür- und Schatzkarten, dazu Platz für Erweiterungen.
 - **[Vorschlag]** Druckfertige STL plus editierbares Quellmodell im Repo (so steht es in der Repo-Beschreibung).
@@ -39,8 +44,9 @@ Hängt ab von: –
 
 1. **„mind. 2/3 der Schächte abgedeckt“:** Heißt das, Griffmulden schneiden höchstens 1/3 der Schachtbreite (87 mm) aus?
 2. **Fächer:** zwei Schächte (Tür / Schatz) oder Trennwände je Spiel/Erweiterung (bis zu 8 Fächer)?
-3. **Weitere Teile:** Würfel, Stufenzähler, Figuren mit in die Box?
-4. **Kartenmenge:** Stapeltiefe aller Tür- bzw. Schatzkarten in mm (oder Kartenzahl); mit oder ohne Hüllen?
+3. **Freier Platz** (Skizze: knapp die Hälfte der Schächte leer, Karten können kippen): loser Schieber, feste Trennwände je Spiel/Erweiterung oder eigenes Fach für Würfel und Zähler?
+4. **Weitere Teile:** Würfel, Stufenzähler, Figuren mit in die Box?
+5. **Kartenmenge:** Stapeltiefe aller Tür- bzw. Schatzkarten in mm (oder Kartenzahl); mit oder ohne Hüllen?
 
 Beantwortet: Innenmaße 184 × 131 × 64 mm · Karten 56 × 87 mm · hochkant auf der langen Kante,
 Wände ≥ 2/3 (ADR 0004) · Drucker egal, wird später gesucht (ADR 0004) · OpenSCAD (ADR 0005).
