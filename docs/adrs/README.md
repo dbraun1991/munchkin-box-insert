@@ -1,0 +1,14 @@
+# Architecture Decision Records (ADRs)
+
+Hier stehen die wichtigen Entscheidungen des Projekts: Kontext, Entscheidung und Konsequenzen.
+Die ADRs selbst sind auf Englisch geschrieben.
+Eine akzeptierte ADR wird nicht umgeschrieben. Ändert sich etwas, entsteht eine neue ADR, und die
+alte bekommt den Status „Superseded by NNNN“.
+
+Format: `NNNN-kurzer-titel.md` mit Status, Context, Decision, Consequences.
+
+| Nr. | Titel | Status |
+|-----|-------|--------|
+| [0001](0001-idea-backlog-with-runner-agent.md) | Ideen-Backlog mit Runner-Agent (`/runner`) | Accepted |
+| [0002](0002-main-session-directs-the-backlog.md) | Hauptsitzung führt den Backlog (Value, Kriterien), schreibt keinen Code | Accepted |
+| [0003](0003-runner-parallel-waves-and-lock.md) | Runner may run parallel waves of sub-agents; one runner at a time (lock) | Accepted |
