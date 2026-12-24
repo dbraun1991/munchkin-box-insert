@@ -4,6 +4,11 @@
 samt Erweiterungen sortiert aufnehmen. So ist das Spiel schnell aufgebaut und genauso schnell wieder
 verstaut. Mit Druckdateien (STL) und editierbaren Quellmodellen.
 
+![Beispiel: Einsatz mit sechs schräg eingesetzten Trennwänden, aus dem Modell gerendert](docs/images/insert-mit-trennwaenden.png)
+
+*Beispiel mit 6 eingesetzten Trennwänden (orange), um 15° schräg: links Türkarten, rechts Schatzkarten, je
+4 Fächer. Aus dem Modell gerendert, kein Foto.*
+
 ## Stand
 
 Modell, STL-Dateien und Selbsttest sind fertig; gedruckt ist noch nichts. Die Trennwand greift in
@@ -111,7 +116,7 @@ AGENTS.md      — Regeln für KI-Agenten (englisch)
 src/           — OpenSCAD-Modell: params.scad (alle Maße), Einsatz, Trennwand, Teststücke (test_*.scad)
 stl/           — druckfertige Dateien, aus src/ erzeugt (test-*.stl: Teststücke)
 tests/         — Selbsttest (check.sh)
-docs/sketches/ — Wegwerf-Skizzen, nicht das Modell
+docs/sketches/ — Wegwerf-Skizzen, nicht das Modell; dazu die Szene für das Beispielbild oben
 docs/images/   — Bilder und Renderings
 docs/adrs/     — Entscheidungen (englisch)
 docs/ideas/    — Ideen-Backlog für den Runner
