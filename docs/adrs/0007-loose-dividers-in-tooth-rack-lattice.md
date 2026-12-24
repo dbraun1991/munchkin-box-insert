@@ -1,6 +1,6 @@
 # ADR 0007: Loose dividers in a tooth rack; lattice floor and end walls
 
-Status: Accepted · Date: 2026-12-23
+Status: Accepted; point "one or two teeth" superseded by ADR 0009 · Date: 2026-12-23
 
 ## Context
 Idea 0001: the insert holds base game + 3 expansions, cards standing on the long edge (ADR 0004).

@@ -15,8 +15,8 @@ Hängt ab von: Idee 0001
 
 ## Akzeptanzkriterien
 
-- „Stand“: Modell, STLs und Selbsttest sind fertig; noch nicht gedruckt. Offen nach dem Probedruck:
-  1 oder 2 Zacken (`teeth_engaged`). Link auf `docs/images/insert.png`.
+- „Stand“: Modell, STLs und Selbsttest sind fertig; noch nicht gedruckt. Die Trennwand greift in einen
+  Zahn und ist 3,2 mm dick (ADR 0009). Link auf `docs/images/insert.png`.
 - „Aufbau“ nennt `src/`, `stl/`, `tests/`, `docs/sketches/` (Wegwerf-Skizzen, nicht das Modell),
   `docs/images/`, `docs/adrs/`, `docs/ideas/`, jeweils mit einer kurzen Zeile.
 - Sonst nichts am README ändern; Selbsttest grün.

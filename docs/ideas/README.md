@@ -67,6 +67,8 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0006](0006-trennwand-ein-zahn-3-2-mm.md) | Trennwand 3,2 mm, nur noch ein Zahn | 8 | ADR 0009 |
+| [0005](0005-selbsttest-passprobe-trennwand.md) | Selbsttest: Passprobe Trennwand im Raster | 6 | hängt ab von 0006 |
 | [0004](0004-readme-stand-und-aufbau-aktualisieren.md) | README „Stand“ und „Aufbau“ nach dem Modell aktualisieren | 4 | nur README |
 
 ## In Arbeit
@@ -84,7 +86,6 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung als Open Source auf Thingiverse | – | hängt ab von 0001 (0003 umgesetzt) |
-| [0005](0005-selbsttest-passprobe-trennwand.md) | Selbsttest: Passprobe Trennwand im Raster | – | Runner, bei 0001 |
 
 ## Umgesetzt
 

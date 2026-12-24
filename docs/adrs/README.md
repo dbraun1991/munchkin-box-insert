@@ -15,5 +15,6 @@ Format: `NNNN-kurzer-titel.md` mit Status, Context, Decision, Consequences.
 | [0004](0004-cards-stand-on-long-edge.md) | Karten stehen auf der langen Kante, Wände decken mind. 2/3 der Kartenhöhe | Accepted |
 | [0005](0005-openscad-parametric-model.md) | Parametrisches Modell in OpenSCAD | Accepted |
 | [0006](0006-license-cc-by-4.md) | Lizenz CC BY 4.0, Beschreibung englisch und deutsch | Accepted |
-| [0007](0007-loose-dividers-in-tooth-rack-lattice.md) | Lose Trennwände im Zahnraster, Gitter in Boden und Stirnwänden, keine Griffmulden | Accepted |
+| [0007](0007-loose-dividers-in-tooth-rack-lattice.md) | Lose Trennwände im Zahnraster, Gitter in Boden und Stirnwänden, keine Griffmulden | Accepted; Punkt „1 oder 2 Zacken“ ersetzt durch 0009 |
 | [0008](0008-cards-angled-15-degrees.md) | Karten in der Draufsicht 15° schräg | Accepted |
+| [0009](0009-divider-one-tooth-min-thickness.md) | Trennwand greift in einen Zahn, Dicke ≥ 0,8 × Rasterabstand (3,2 mm) | Accepted |

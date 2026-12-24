@@ -1,10 +1,10 @@
 # 0005: Selbsttest: Passprobe Trennwand im Raster
 
-Status: Rohidee · Value: – · Stand: 2026-12-23
+Status: Agent Ready · Value: 6 · Stand: 2026-12-23
 Quelle: Runner, 2026-12-23, bei Idee 0001
 Berührt: tests/check.sh (evtl. eine Hilfsdatei unter tests/)
 Konflikte: –
-Hängt ab von: Idee 0001
+Hängt ab von: Idee 0001, Idee 0006 (Trennwand 3,2 mm, ein Zahn)
 
 ## Idee
 
@@ -16,7 +16,19 @@ Hängt ab von: Idee 0001
 
 ## Akzeptanzkriterien
 
-(fehlt — vor „Agent Ready“ eintragen)
+- `tests/check.sh` enthält eine **Passprobe**: Trennwand (nach Idee 0006: 3,2 mm, ein Zahn) im Einsatz
+  an mindestens drei Rasterpositionen je Schacht (vorn, Mitte, hinten), für
+  `herringbone` = false und true sowie `card_angle` = 0 mit schlanken Werten (Wände 1,2 / Zähne 1,0 /
+  Spiel 0,5). Schnittmenge Einsatz ∩ Trennwand ist jeweils **leer**.
+- **Gegenprobe:** dieselbe Trennwand um 1 mm entlang der Wand versetzt → Schnittmenge **nicht leer**
+  (sie sitzt also im Raster fest).
+- **Karten-Probe:** eine Karte 87 × 0,3 × 56 mm im Winkel `card_angle` zwischen den Zahnspitzen
+  überschneidet den Einsatz nicht.
+- Hilfsdatei(en) unter `tests/`, die `src/munchkin-box-insert.scad` per `use`/`include` nutzen, keine
+  Kopie des Modells. Nur OpenSCAD 2021.01 und Python-Standardbibliothek.
+- Der ganze Selbsttest läuft in höchstens 2 Minuten und ist grün; ein absichtlich falscher Wert
+  (z. B. `divider_clearance` = 0 mit Kollision) macht ihn rot (einmal von Hand geprüft, in
+  „Umsetzung“ notiert).
 
 ## Offene Fragen
 
