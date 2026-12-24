@@ -22,6 +22,31 @@ Druckfertige Dateien in [stl/](stl/), erzeugt mit Standardwerten aus
 | `stl/insert.stl` | Einsatz, Boden unten | 1 |
 | `stl/divider.stl` | Trennwand, 3,2 mm dick, Enden greifen in je einen Zacken, liegend | 6 + 2 Ersatz |
 
+**Zuerst die Teststücke drucken**, dann erst den ganzen Satz. Sie sind aus dem echten Modell
+geschnitten und zeigen, ob das Spiel zum eigenen Drucker passt:
+
+| Datei | Teil | Anzahl |
+|---|---|---|
+| `stl/test-rack.stl` | Stück des Einsatzes: ein Schacht mit beiden Rasterwänden, 30 mm lang, 15 mm hoch | 1 |
+| `stl/test-divider.stl` | Trennwand, auf 13 mm Höhe gekürzt, liegend | 1 |
+| `stl/test-frame.stl` | Passrahmen: unterster Millimeter des Einsatzes in voller Länge und Breite | 1 |
+
+Was man prüft, und welcher Wert in [src/params.scad](src/params.scad) sonst geändert wird:
+
+| Prüfung | Parameter | zu stramm | zu locker |
+|---|---|---|---|
+| Trennwand gleitet schräg (15°) von oben ins Raster und hält dort. Im kurzen Teststück sitzt sie nur an einer Stelle an beiden Enden ganz im Raster, etwa in der Mitte. | `divider_clearance` (0,3 mm) | größer, in Schritten von 0,05 | kleiner |
+| Karte (87 mm) passt, schräg auf der langen Kante stehend, zwischen die Zähne. | `card_clearance` (1 mm) | größer, höchstens 1,4 | kleiner |
+| Passrahmen passt in die Box. | `box_clearance` (0,5 mm je Seite) | größer, höchstens 0,9 | kleiner |
+
+`box_clearance` ändert nur die Breite (130 mm). Die Länge (182 mm) ergibt sich aus den Karten und hat in
+der 184 mm langen Box schon knapp 1 mm Luft je Seite. Ab
+`divider_clearance` = 0,4 lässt sich die Trennwand im Raster gut 1 mm verschieben; der Selbsttest wird
+dann rot. Nach einer Änderung die STL-Dateien neu erzeugen
+(unten) und das betroffene Teststück noch einmal drucken.
+
+Für den ganzen Satz:
+
 - Links stehen die Türkarten, rechts die Schatzkarten, je 4 Fächer (Grundspiel + 3 Erweiterungen),
   also 3 Trennwände pro Schacht: **6 Trennwände plus 2 Ersatz**.
 - Die Trennwand liegt mit der glatten Seite auf dem Druckbett, ohne Stützmaterial. Eingesetzt wird sie
@@ -35,6 +60,9 @@ STL-Dateien neu erzeugen (OpenSCAD 2021.01 oder neuer):
 ```sh
 openscad -o stl/insert.stl  src/insert.scad
 openscad -o stl/divider.stl src/divider.scad
+openscad -o stl/test-rack.stl    src/test_rack.scad
+openscad -o stl/test-divider.stl src/test_divider.scad
+openscad -o stl/test-frame.stl   src/test_frame.scad
 openscad -o docs/images/insert.png --imgsize=1600,1200 --viewall --autocenter \
          --camera=0,0,0,55,0,25,0 src/insert.scad
 ```
@@ -50,8 +78,8 @@ tests/check.sh
 ```
 README.md      — dieser Überblick
 AGENTS.md      — Regeln für KI-Agenten (englisch)
-src/           — OpenSCAD-Modell: params.scad (alle Maße), Einsatz, Trennwand
-stl/           — druckfertige Dateien, aus src/ erzeugt
+src/           — OpenSCAD-Modell: params.scad (alle Maße), Einsatz, Trennwand, Teststücke (test_*.scad)
+stl/           — druckfertige Dateien, aus src/ erzeugt (test-*.stl: Teststücke)
 tests/         — Selbsttest (check.sh)
 docs/sketches/ — Wegwerf-Skizzen, nicht das Modell
 docs/images/   — Bilder und Renderings

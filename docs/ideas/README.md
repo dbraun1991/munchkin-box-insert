@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0009](0009-probedruck-teststueck.md) | Kleines Teststück vor dem großen Druck | 8 | mit Passrahmen |
 | [0010](0010-druckeinstellungen-und-status.md) | README: Druckeinstellungen und Status-Checkliste | 6 | hängt ab von 0009 |
 | [0011](0011-3mf-dateien.md) | Druckdateien zusätzlich als 3MF | 4 | – |
 | [0008](0008-agents-md-selbsttest-passprobe.md) | AGENTS.md: Selbsttest-Dauer und `fit_probe.scad` nachtragen | 3 | – |
@@ -87,6 +86,9 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung als Open Source auf Thingiverse | – | hängt ab von 0009, 0010 |
+| [0012](0012-agents-md-teststuecke.md) | AGENTS.md: Teststücke und neue Selbsttest-Dauer | – | überschneidet sich mit 0008 |
+| [0013](0013-selbsttest-grenzen-aus-parametern.md) | Selbsttest: Box-Grenzen aus params.scad statt fest | – | – |
+| [0014](0014-trennwand-spielraum-clearance.md) | Trennwand: wenig Spielraum bei `divider_clearance` | – | nach dem Probedruck entscheiden |
 
 ## Umgesetzt
 
@@ -98,6 +100,7 @@ flowchart TD
 | [0007](0007-modell-aufteilen-params.md) | Modell aufteilen: Einsatz und Trennwand einzeln, gemeinsame params.scad | 7 | 2026-12-23 · `src/params.scad`, `common.scad`, `insert.scad`, `divider.scad`; alte Datei weg, STL byte-gleich, Selbsttest grün |
 | [0005](0005-selbsttest-passprobe-trennwand.md) | Selbsttest: Passprobe Trennwand im Raster | 6 | 2026-12-23 · `tests/fit_probe.scad` + Abschnitt 3 in `check.sh`: Passprobe, Gegenprobe ±1 mm, Karten-Probe; grün in 39 s |
 | [0004](0004-readme-stand-und-aufbau-aktualisieren.md) | README „Stand“ und „Aufbau“ nach dem Modell aktualisieren | 4 | 2026-12-23 · README „Stand“ (fertig, nicht gedruckt, ADR 0009, Bild) und „Aufbau“ (src, stl, tests, sketches, images) |
+| [0009](0009-probedruck-teststueck.md) | Kleines Teststück vor dem großen Druck | 8 | 2026-12-24 · 3 Teststücke (`src/test_*.scad`, `stl/test-*.stl`), README „Drucken“, Selbsttest parallel, grün in 23 s |
 
 ## Verworfen
 

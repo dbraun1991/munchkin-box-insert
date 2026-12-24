@@ -1,6 +1,6 @@
 # 0009: Kleines Teststück vor dem großen Druck
 
-Status: Agent Ready · Value: 8 · Stand: 2026-12-24
+Status: Umgesetzt · Value: 8 · Stand: 2026-12-24
 Quelle: Diktat 2026-12-24, Analyse der Projekte four-/five-bolt-chain-guard
 Berührt: neu: src/test_rack.scad, src/test_divider.scad, src/test_frame.scad, stl/test-rack.stl, stl/test-divider.stl, stl/test-frame.stl; tests/check.sh, README.md
 Konflikte: ADR 0010 (eine Datei je Teil, Maße nur in params.scad) — gelöst: drei eigene Dateien, keine eigenen Teilemaße
@@ -33,4 +33,25 @@ Keine. Freigegeben (Nutzer, 2026-12-24: „Alle drei munchkin ideen freigeben, p
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-24.
+
+- **Neu `src/test_rack.scad`, `test_divider.scad`, `test_frame.scad`:** schneiden `insert()` bzw. `divider()` per `use` zu;
+  eigene Maße nur für den Zuschnitt (30 × 15 mm, 1 mm). Der Ausschnitt liegt im linken Schacht, mittig um eine
+  Rasterposition: Die schräge Trennwand braucht ca. 26 der 30 mm und sitzt deshalb nur an einer Stelle an beiden Enden ganz im
+  Raster. Die Zähne des Nachbarschachts sind abgeschnitten; die Mittelwand ist dabei 0,01 mm dünner, sonst enthielte das STL
+  winzige Splitterflächen.
+- **Neu `stl/test-rack.stl`, `test-divider.stl`, `test-frame.stl`.**
+- **`tests/check.sh`:** rendert die drei Teile mit, prüft den Passrahmen gegen 183 × 130 mm, höchstens 4 Renderläufe parallel.
+- **README:** „Drucken“ (Teststücke zuerst, Prüftabelle mit Parametern), Befehle, „Aufbau“.
+- **Test:** `tests/check.sh` grün, 23 s (vorher 38 s).
+- **Kriterien geprüft:** Maße Raster 92,0 × 30 × 15 mm, Trennwand 13 mm hoch und 3,2 mm dick, Rahmen 182,1 × 130 × 1 mm ✓ · alle
+  beginnen bei z = 0, je ein zusammenhängender, geschlossener Körper, Renderbilder angesehen ✓ · Raster 4,4 + Trennwand 3,7 =
+  8,1 cm³, Rahmen 10,5 cm³ ✓ · `insert.stl` und `divider.stl` neu gerendert und byte-gleich ✓ · Selbsttest wird rot bei
+  `divider_clearance` = 0 und bei zu breitem Passrahmen (`box_clearance` = 0,4), an einer Kopie probiert ✓.
+- **Zusätzlich einmalig:** gekürzte Trennwand und Karte stehen ohne Überschneidung im Teststück, um ±1 mm versetzt kollidiert die
+  Trennwand. Die Höchstwerte im README (`card_clearance` 1,4, `box_clearance` 0,9) laufen im
+  Selbsttest grün, `divider_clearance` nur bis 0,35 (ab 0,4 hat die Trennwand gut 1 mm Spiel) → Rohidee 0014.
+- **Hinweis:** `box_clearance` ändert nur die Breite; die Länge folgt aus den Karten (steht im README).
+- **Nicht geprüft:** echter Druck, das macht der Nutzer.
+- AGENTS.md nicht angepasst (nicht in `Berührt`): „Structure“ nennt die Teststücke nicht. Idee 0008 verlangt dort „about 40 s“, jetzt
+  sind es etwa 25 s → Rohidee 0012. Kleineres `box_clearance` macht den Selbsttest rot → Rohidee 0013.
