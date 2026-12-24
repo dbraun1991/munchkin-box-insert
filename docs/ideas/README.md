@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0003](0003-lizenz-cc-by-4.md) | Lizenz auf CC BY 4.0 umstellen | 5 | ADR 0006 |
 
 ## In Arbeit
 
@@ -90,6 +89,7 @@ flowchart TD
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0003](0003-lizenz-cc-by-4.md) | Lizenz auf CC BY 4.0 umstellen | 5 | 2026-12-23 · LICENSE = CC BY 4.0, README-Abschnitt Lizenz |
 
 ## Verworfen
 
