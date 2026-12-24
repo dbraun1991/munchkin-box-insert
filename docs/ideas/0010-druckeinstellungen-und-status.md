@@ -1,18 +1,18 @@
 # 0010: README: Druckeinstellungen und Status-Checkliste
 
-Status: Rohidee · Value: 6 · Stand: 2026-12-24
+Status: Agent Ready · Value: 6 · Stand: 2026-12-24
 Quelle: Diktat 2026-12-24, Analyse der Projekte four-/five-bolt-chain-guard
 Berührt: README.md
 Konflikte: –
-Hängt ab von: –
+Hängt ab von: Idee 0009
 
 ## Idee
 
 Beide Kettenschutz-READMEs haben Druckeinstellungen, das 5-Loch-README auch eine Status-Checkliste. Hier fehlt beides.
 
-- **[Vorschlag]** Schicht 0,2 mm, Düse 0,4 mm, PLA (Box steht drinnen), kein Stützmaterial, Boden nach unten. Statt
-  100 % Infill wie beim Kettenschutz reichen 3 Wandlinien und 15 %: Hier wirken keine Fahrkräfte.
-- **[Vorschlag]** Checkliste: Modell, STL, Selbsttest, Teststück gedruckt, Trennwand passt, voller Druck passt in die Box.
+- Schicht 0,2 mm, Düse 0,4 mm, PLA (Box steht drinnen), kein Stützmaterial, Boden nach unten. 3 Wandlinien, 15 % Infill
+  (Kettenschutz: 100 %, dort wirken Fahrkräfte).
+- Checkliste: Modell, STL, Selbsttest, Teststück gedruckt, Trennwand und Karte passen, Passrahmen passt in die Box, voller Druck passt.
 
 ## Akzeptanzkriterien
 
@@ -21,7 +21,7 @@ Beide Kettenschutz-READMEs haben Druckeinstellungen, das 5-Loch-README auch eine
 
 ## Offene Fragen
 
-1. Einstellungen und Checkliste so übernehmen?
+Keine. Freigegeben (Nutzer, 2026-12-24: „Alle drei munchkin ideen freigeben, passrahmen auch“).
 
 ## Umsetzung
 

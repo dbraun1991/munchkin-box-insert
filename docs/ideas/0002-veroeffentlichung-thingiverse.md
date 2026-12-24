@@ -26,8 +26,6 @@ Wenn der Einsatz fertig ist, wird er als Open Source veröffentlicht und auf Thi
 - Hinweis (ADR 0010): Das Modell ist auf `params.scad` + `insert.scad` + `divider.scad` aufgeteilt. Der
   Thingiverse-Customizer braucht vermutlich je Teil eine eigenständige Datei → vor der Veröffentlichung
   per Skript zusammenfügen (prüfen, was Thingiverse heute verlangt).
-- Aus den Kettenschutz-Projekten (2026-12-24): Das 5-Loch-Modell wurde ohne Probedruck auf GitHub gestellt, und seine
-  Schrauben passen nicht zum angegebenen Lochkreis. Das bestätigt die Regel oben: erst Probedruck, dann Thingiverse.
 
 ## Akzeptanzkriterien
 

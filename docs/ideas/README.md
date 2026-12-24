@@ -67,6 +67,9 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0009](0009-probedruck-teststueck.md) | Kleines Teststück vor dem großen Druck | 8 | mit Passrahmen |
+| [0010](0010-druckeinstellungen-und-status.md) | README: Druckeinstellungen und Status-Checkliste | 6 | hängt ab von 0009 |
+| [0011](0011-3mf-dateien.md) | Druckdateien zusätzlich als 3MF | 4 | – |
 | [0008](0008-agents-md-selbsttest-passprobe.md) | AGENTS.md: Selbsttest-Dauer und `fit_probe.scad` nachtragen | 3 | – |
 
 ## In Arbeit
@@ -83,9 +86,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0009](0009-probedruck-teststueck.md) | Kleines Teststück vor dem großen Druck | 8 | Frage offen |
-| [0010](0010-druckeinstellungen-und-status.md) | README: Druckeinstellungen und Status-Checkliste | 6 | Frage offen |
-| [0011](0011-3mf-dateien.md) | Druckdateien zusätzlich als 3MF | 4 | Frage offen |
 | [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung als Open Source auf Thingiverse | – | hängt ab von 0009, 0010 |
 
 ## Umgesetzt

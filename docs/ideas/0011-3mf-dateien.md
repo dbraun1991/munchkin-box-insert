@@ -1,6 +1,6 @@
 # 0011: Druckdateien zusätzlich als 3MF
 
-Status: Rohidee · Value: 4 · Stand: 2026-12-24
+Status: Agent Ready · Value: 4 · Stand: 2026-12-24
 Quelle: Diktat 2026-12-24, Analyse der Projekte four-/five-bolt-chain-guard
 Berührt: neu: stl/insert.3mf, stl/divider.3mf; README.md, tests/check.sh
 Konflikte: ADR 0005 (STL per CLI) — kein Widerspruch, zusätzliches Format
@@ -8,7 +8,7 @@ Hängt ab von: –
 
 ## Idee
 
-**[Vorschlag]** Die Kettenschutz-Projekte liefern STL und 3MF. 3MF speichert die Einheit mm mit und ist kleiner.
+Die Kettenschutz-Projekte liefern STL und 3MF. 3MF speichert die Einheit mm mit und ist kleiner.
 
 ## Akzeptanzkriterien
 
@@ -18,7 +18,7 @@ Hängt ab von: –
 
 ## Offene Fragen
 
-1. 3MF gewünscht oder reicht STL?
+Keine. Freigegeben (Nutzer, 2026-12-24: „Alle drei munchkin ideen freigeben, passrahmen auch“).
 
 ## Umsetzung
 
