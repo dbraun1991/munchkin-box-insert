@@ -14,6 +14,10 @@ Hängt ab von: –
 - Box: die Box von „Munchkin 3+4“, Foto: [box-view.jpeg](../images/box-view.jpeg). Rechteckige Pappbox,
   im Foto liegen zwei Kartenstapel flach und hochformatig nebeneinander an der hinteren Wand, der
   Rest der Box ist leer.
+- Boxmaße (Diktat 2026-12-23), außen / innen:
+  - Länge 186 / **184 mm**
+  - Breite 133 / **131 mm**
+  - Höhe 65 / **64 mm**
 
 - **[Vorschlag]** Getrennte Fächer für Tür- und Schatzkarten, dazu Platz für Erweiterungen.
 - **[Vorschlag]** Druckfertige STL plus editierbares Quellmodell im Repo (so steht es in der Repo-Beschreibung).
@@ -24,7 +28,7 @@ Hängt ab von: –
 
 ## Offene Fragen
 
-1. Innenmaße der Box L × B × H in mm (gemessen)?
+1. ~~Innenmaße der Box~~ — beantwortet: 184 × 131 × 64 mm (siehe Idee).
 2. Kartenmaß (B × H in mm) und Stapelhöhe aller Tür- bzw. Schatzkarten (Grundspiel + 3 Erweiterungen) in mm? Mit oder ohne Hüllen?
 7. Ist die Anordnung im Foto die „grobe Idee“ (zwei Stapel hinten, flach)? Was kommt in den freien vorderen Teil? Sollen Grundspiel und Erweiterungen getrennt liegen?
 3. Sollen außer Karten noch andere Teile hinein (Würfel, Stufenzähler, Spielfiguren)?
