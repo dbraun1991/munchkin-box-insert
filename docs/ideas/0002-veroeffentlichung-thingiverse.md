@@ -18,6 +18,10 @@ Wenn der Einsatz fertig ist, wird er als Open Source veröffentlicht und auf Thi
 - **[Vorschlag]** Name und Beschreibung nennen „Munchkin“ nur als Bezeichnung des Spiels, ohne Logo oder
   Kartenmotive aus dem Spiel (Markenrecht von Steve Jackson Games / Pegasus).
 
+- **Nur ein Modell wird veröffentlicht**, die schräge Variante (Diktat 2026-12-23: „ich möchte gerne die
+  idee mit schräg weiterverfolgen. es soll nur ein modell am ende veröffentlicht werden. Die
+  veröffentlichten dateien sind hinterher auch ggf. nicht änderbar (thingiverse)“). Folge: erst
+  veröffentlichen, wenn ein Probedruck in der echten Box passt und vom Nutzer freigegeben ist.
 - Hinweis (ADR 0010): Das Modell ist auf `params.scad` + `insert.scad` + `divider.scad` aufgeteilt. Der
   Thingiverse-Customizer braucht vermutlich je Teil eine eigenständige Datei → vor der Veröffentlichung
   per Skript zusammenfügen (prüfen, was Thingiverse heute verlangt).
