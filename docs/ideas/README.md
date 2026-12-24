@@ -67,6 +67,9 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0013](0013-selbsttest-grenzen-aus-parametern.md) | Selbsttest: Box-Grenzen aus params.scad statt fest | 5 | – |
+| [0015](0015-selbsttest-veraltete-druckdateien.md) | Selbsttest: veraltete Druckdateien in `stl/` erkennen | 5 | nach 0013 (gleiche Datei) |
+| [0008](0008-agents-md-selbsttest-passprobe.md) | AGENTS.md: Selbsttest und Teststücke nachtragen | 3 | hängt ab von 0013, 0015 |
 
 ## In Arbeit
 
@@ -77,17 +80,13 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
-| [0008](0008-agents-md-selbsttest-passprobe.md) | AGENTS.md: Selbsttest-Dauer und `fit_probe.scad` nachtragen | 3 | „about 23 s“ statt „about 40 s“ eintragen? (ja / nein) |
 
 ## Rohideen
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung als Open Source auf Thingiverse | – | hängt ab von 0009, 0010 |
-| [0012](0012-agents-md-teststuecke.md) | AGENTS.md: Teststücke und neue Selbsttest-Dauer | – | überschneidet sich mit 0008 |
-| [0013](0013-selbsttest-grenzen-aus-parametern.md) | Selbsttest: Box-Grenzen aus params.scad statt fest | – | – |
 | [0014](0014-trennwand-spielraum-clearance.md) | Trennwand: wenig Spielraum bei `divider_clearance` | – | nach dem Probedruck entscheiden |
-| [0015](0015-selbsttest-veraltete-druckdateien.md) | Selbsttest: veraltete Druckdateien in `stl/` erkennen | – | – |
 
 ## Umgesetzt
 
@@ -107,6 +106,7 @@ flowchart TD
 
 | # | Idee | Grund |
 |---|---|---|
+| [0012](0012-agents-md-teststuecke.md) | AGENTS.md: Teststücke und neue Selbsttest-Dauer | in 0008 aufgenommen |
 
 ---
 

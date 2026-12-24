@@ -1,10 +1,10 @@
 # 0015: Selbsttest: veraltete Druckdateien in stl/ erkennen
 
-Status: Rohidee · Value: – · Stand: 2026-12-24
+Status: Agent Ready · Value: 5 · Stand: 2026-12-24
 Quelle: Runner, 2026-12-24, bei Idee 0011
-Berührt: tests/check.sh
+Berührt: tests/check.sh, README.md; ggf. neu: tests/stl_compare.py
 Konflikte: –
-Hängt ab von: –
+Hängt ab von: Idee 0009, Idee 0011
 
 ## Idee
 
@@ -17,12 +17,15 @@ bleibt der Test grün.
 
 ## Akzeptanzkriterien
 
-(fehlt — vor „Agent Ready“ eintragen)
+- `tests/check.sh` vergleicht alle fünf STL in `stl/` (Einsatz, Trennwand, drei Teststücke) mit den frisch gerenderten: gleiche Eckpunkte mit 0,01 mm Toleranz, Reihenfolge in der Datei egal.
+- Abweichung oder fehlende Datei → **rot**, mit Dateiname und Hinweis auf die Befehle zum Neu-Erzeugen im README.
+- Kein zusätzlicher Renderlauf; nur Python-Standardbibliothek.
+- Einmal auf einer Kopie außerhalb des Repos geprüft und in „Umsetzung“ notiert: ein geänderter Parameter ohne neue STL wird rot.
+- README „Drucken“: ein Satz, dass nach Änderungen an `params.scad` die Dateien in `stl/` neu erzeugt werden müssen, sonst ist der Selbsttest rot. Selbsttest mit Standardwerten grün.
 
 ## Offene Fragen
 
-- Rot oder nur Hinweis? Wer `params.scad` für den eigenen Drucker anpasst, bekäme sonst Rot, bis die
-  Dateien neu erzeugt sind.
+Keine. Freigegeben (Nutzer, 2026-12-24: „Hört sich gut an. so machen und für den runner vorbereiten“).
 
 ## Umsetzung
 

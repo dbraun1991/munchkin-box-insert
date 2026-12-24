@@ -1,10 +1,10 @@
-# 0008: AGENTS.md: Selbsttest-Dauer und `fit_probe.scad` nachtragen
+# 0008: AGENTS.md: Selbsttest und Teststücke nachtragen
 
-Status: Klärung nötig · Value: 3 · Stand: 2026-12-24
+Status: Agent Ready · Value: 3 · Stand: 2026-12-24
 Quelle: Runner, 2026-12-23, bei Idee 0005
 Berührt: AGENTS.md
-Konflikte: Idee 0009 (Selbsttest dauert seitdem etwa 23 s, Kriterium verlangt „about 40 s“)
-Hängt ab von: Idee 0005
+Konflikte: Idee 0009 (Dauer) — gelöst: gemessene Dauer eintragen
+Hängt ab von: Idee 0005, Idee 0009, Idee 0013, Idee 0015
 
 ## Idee
 
@@ -15,16 +15,14 @@ Hängt ab von: Idee 0005
 
 ## Akzeptanzkriterien
 
-- „Runner settings“ → Self-test nennt „about 40 s“ und zusätzlich die Passprobe (Trennwand, Gegenprobe ±1 mm, Karte).
-- „Structure“ → `tests/` nennt `fit_probe.scad`.
+- „Runner settings“ → Self-test nennt die beim Umsetzen gemessene Dauer (zuletzt etwa 24 s) und was geprüft wird: Rendern und asserts, Bounding Boxes, 3MF gegen STL, Passprobe (Trennwand, Gegenprobe ±1 mm, Karte), Druckdateien aktuell (Idee 0015).
+- „Structure“: `src/` nennt `test_rack.scad`, `test_divider.scad`, `test_frame.scad`; `stl/` nennt STL und 3MF sowie die Teststücke; `tests/` nennt alle vorhandenen Dateien, auch `fit_probe.scad`.
 - Sonst keine Änderung an AGENTS.md.
 
 ## Offene Fragen
 
-- **Runner, 2026-12-24:** „about 23 s“ statt „about 40 s“ in AGENTS.md eintragen? (ja / nein)
-  Grund: Seit Idee 0009 läuft der Selbsttest parallel, am 2026-12-24 gemessen: 23 s; „about 40 s“ wäre falsch.
-  Die übrigen Kriterien sind klar. An AGENTS.md wurde nichts geändert. Die Teststücke aus Idee 0012 sind
-  hier nicht enthalten.
+Keine. Freigegeben (Nutzer, 2026-12-24: „Hört sich gut an. so machen und für den runner vorbereiten“).
+Ersetzt „about 40 s“; enthält Idee 0012.
 
 ## Umsetzung
 

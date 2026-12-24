@@ -1,8 +1,8 @@
 # 0013: Selbsttest: Box-Grenzen aus params.scad statt fest
 
-Status: Rohidee · Value: – · Stand: 2026-12-24
+Status: Agent Ready · Value: 5 · Stand: 2026-12-24
 Quelle: Runner, 2026-12-24, bei Idee 0009
-Berührt: tests/check.sh
+Berührt: tests/check.sh, src/params.scad (nur echo-Zeile)
 Konflikte: –
 Hängt ab von: Idee 0009
 
@@ -15,11 +15,14 @@ Hängt ab von: Idee 0009
 
 ## Akzeptanzkriterien
 
-(fehlt — vor „Agent Ready“ eintragen)
+- `tests/check.sh` berechnet die Grenzen für Einsatz und Passrahmen aus den Werten des Modells: Länge und Breite = Box innen − 2 × `box_clearance`, Höhe = `box_height`. Keine festen 183 / 130 / 64 mehr.
+- Die Werte kommen aus der `DIM`-Ausgabe von `params.scad` (dort ergänzen), nicht aus einer zweiten Kopie. Keine Maßänderung am Modell.
+- Mit Standardwerten bleiben die Grenzen 183 × 130 × 64 mm; Selbsttest grün.
+- Einmal auf einer Kopie außerhalb des Repos geprüft und in „Umsetzung“ notiert: `box_clearance` = 0,4 meldet kein „TOO BIG“ mehr; ein Einsatz, der größer als die Grenze ist, wird weiterhin rot.
 
 ## Offene Fragen
 
-- Grenzen aus `box_length`, `box_width`, `box_clearance` berechnen, oder die festen Werte als bewusste Schranke behalten?
+Keine. Freigegeben (Nutzer, 2026-12-24: „Hört sich gut an. so machen und für den runner vorbereiten“).
 
 ## Umsetzung
 

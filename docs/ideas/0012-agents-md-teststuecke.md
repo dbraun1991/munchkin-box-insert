@@ -1,6 +1,6 @@
 # 0012: AGENTS.md: Teststücke und neue Selbsttest-Dauer
 
-Status: Rohidee · Value: – · Stand: 2026-12-24
+Status: Verworfen · Value: – · Stand: 2026-12-24
 Quelle: Runner, 2026-12-24, bei Idee 0009
 Berührt: AGENTS.md
 Konflikte: –
@@ -14,11 +14,11 @@ Hängt ab von: Idee 0009
 
 ## Akzeptanzkriterien
 
-(fehlt — vor „Agent Ready“ eintragen)
+(entfällt, siehe Idee 0008)
 
 ## Offene Fragen
 
-- Als Ergänzung in Idee 0008 aufnehmen (und die 40 s dort korrigieren) oder getrennt umsetzen?
+Keine. In Idee 0008 aufgenommen.
 
 ## Umsetzung
 
