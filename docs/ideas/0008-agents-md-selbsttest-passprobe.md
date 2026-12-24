@@ -1,6 +1,6 @@
 # 0008: AGENTS.md: Selbsttest-Dauer und `fit_probe.scad` nachtragen
 
-Status: Rohidee · Value: – · Stand: 2026-12-23
+Status: Agent Ready · Value: 3 · Stand: 2026-12-24
 Quelle: Runner, 2026-12-23, bei Idee 0005
 Berührt: AGENTS.md
 Konflikte: –
@@ -15,9 +15,13 @@ Hängt ab von: Idee 0005
 
 ## Akzeptanzkriterien
 
-(fehlt — vor „Agent Ready“ eintragen)
+- „Runner settings“ → Self-test nennt „about 40 s“ und zusätzlich die Passprobe (Trennwand, Gegenprobe ±1 mm, Karte).
+- „Structure“ → `tests/` nennt `fit_probe.scad`.
+- Sonst keine Änderung an AGENTS.md.
 
 ## Offene Fragen
+
+Keine.
 
 ## Umsetzung
 
