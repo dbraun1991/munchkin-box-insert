@@ -67,6 +67,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung auf Thingiverse: Upload-Paket bauen | 6 | hängt ab von 0013, 0015; Hochladen macht der Nutzer |
 | [0013](0013-selbsttest-grenzen-aus-parametern.md) | Selbsttest: Box-Grenzen aus params.scad statt fest | 5 | – |
 | [0015](0015-selbsttest-veraltete-druckdateien.md) | Selbsttest: veraltete Druckdateien in `stl/` erkennen | 5 | nach 0013 (gleiche Datei) |
 | [0008](0008-agents-md-selbsttest-passprobe.md) | AGENTS.md: Selbsttest und Teststücke nachtragen | 3 | hängt ab von 0013, 0015 |
@@ -85,7 +86,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung als Open Source auf Thingiverse | – | hängt ab von 0009, 0010 |
 | [0014](0014-trennwand-spielraum-clearance.md) | Trennwand: wenig Spielraum bei `divider_clearance` | – | nach dem Probedruck entscheiden |
 
 ## Umgesetzt
