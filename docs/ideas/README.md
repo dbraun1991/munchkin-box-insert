@@ -67,6 +67,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
+| [0003](0003-lizenz-cc-by-4.md) | Lizenz auf CC BY 4.0 umstellen | 5 | ADR 0006 |
 
 ## In Arbeit
 
@@ -82,8 +83,8 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0001](0001-kartenhalter-fuer-die-box.md) | Kartenhalter für die Aufbewahrungsbox | – | Maße, Karten, CAD-Werkzeug offen |
-| [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung als Open Source auf Thingiverse | – | hängt ab von 0001; Lizenz offen |
+| [0001](0001-kartenhalter-fuer-die-box.md) | Kartenhalter für die Aufbewahrungsbox | – | OpenSCAD (ADR 0005); Griffmulde, Fächer, Kartenmenge offen |
+| [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung als Open Source auf Thingiverse | – | hängt ab von 0001, 0003 |
 
 ## Umgesetzt
 

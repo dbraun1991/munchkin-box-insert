@@ -8,7 +8,8 @@ Guidance for AI coding agents (and humans) working in this folder. For humans th
 A 3D-printable insert for the storage box of the card game Munchkin: holders that keep door and
 treasure cards (expansions included) sorted, so the game sets up and packs away quickly. Deliverables
 are print-ready STL files plus editable source models. Used by the owner and anyone printing it from
-GitHub. CAD tool, box dimensions and card counts are not decided yet (idea 0001).
+GitHub. Source model: OpenSCAD (ADR 0005); license CC BY 4.0, descriptions in English and German (ADR 0006).
+Box inside 184 × 131 × 64 mm, cards 56 × 87 mm standing on the long edge (ADR 0004, idea 0001).
 
 ## Structure
 
@@ -63,7 +64,7 @@ Read by `docs/ideas/RUNNER.md`. Keep them current.
 | ADR folder | `docs/adrs/` |
 | Backlog ADRs | runner: [ADR 0001](docs/adrs/0001-idea-backlog-with-runner-agent.md), director: [ADR 0002](docs/adrs/0002-main-session-directs-the-backlog.md), parallel waves + lock: [ADR 0003](docs/adrs/0003-runner-parallel-waves-and-lock.md) |
 | Safety net | git → runner commits each finished idea (`Idee NNNN: …`), never pushes |
-| Self-test | none (no model yet; to be set once the CAD tool is decided) |
+| Self-test | none yet — idea 0001 creates the OpenSCAD self-test; the main session enters it here afterwards |
 
 Files: `.claude/commands/runner.md` (`/runner`), `.claude/statusline.py` + `.claude/settings.json`
 (status line, writes `.runner/limits.json`), `.runner/` (usage + per-idea backup),

@@ -4,7 +4,8 @@ Status: Rohidee · Value: – · Stand: 2026-12-23
 Quelle: Diktat 2026-12-23 („Hinterher open source, sodass es bei thingiverse hochgeladen werden kann“)
 Berührt: – (README, Ordner für Druckdateien und Fotos, ggf. LICENSE)
 Konflikte: –
-Hängt ab von: Idee 0001
+Hängt ab von: Idee 0001, Idee 0003
+Entscheidungen: ADR 0005 (OpenSCAD, Customizer), ADR 0006 (CC BY 4.0, Beschreibung EN + DE)
 
 ## Idee
 
@@ -23,11 +24,8 @@ Wenn der Einsatz fertig ist, wird er als Open Source veröffentlicht und auf Thi
 
 ## Offene Fragen
 
-1. **Lizenz:** Das Repo steht unter MIT. Thingiverse bietet beim Hochladen eine feste Liste von Lizenzen,
-   für 3D-Modelle üblich sind Creative-Commons-Lizenzen (z. B. CC BY 4.0, CC BY-SA, CC BY-NC).
-   MIT behalten oder auf eine CC-Lizenz wechseln? Kommerzielle Nutzung durch andere erlauben?
-2. Wer lädt hoch: du von Hand, der Runner bereitet nur die Dateien vor? (Hochladen ist eine Handlung nach außen, die macht nicht der Runner.)
-3. Sprache der Beschreibung auf Thingiverse: Englisch, Deutsch oder beides?
+Beantwortet: Lizenz CC BY 4.0 · Beschreibung englisch und deutsch (ADR 0006) · Hochladen machst du
+selbst, der Runner bereitet nur die Dateien vor (Veröffentlichung ist eine Handlung nach außen).
 
 ## Umsetzung
 

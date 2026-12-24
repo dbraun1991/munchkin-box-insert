@@ -2,9 +2,9 @@
 
 Status: Rohidee · Value: – · Stand: 2026-12-23
 Quelle: Diktat 2026-12-23, Foto docs/images/box-view.jpeg
-Berührt: – (noch offen, je nach CAD-Werkzeug)
+Berührt: – (neu: OpenSCAD-Modell, STL, Selbsttest; Pfade legen die Kriterien fest)
 Konflikte: –
-Entscheidungen: ADR 0004 (Karten hochkant auf der langen Kante, Wände ≥ 2/3 Kartenhöhe)
+Entscheidungen: ADR 0004 (Karten hochkant auf der langen Kante, Wände ≥ 2/3 Kartenhöhe), ADR 0005 (OpenSCAD)
 Hängt ab von: –
 
 ## Idee
@@ -37,14 +37,13 @@ Hängt ab von: –
 
 ## Offene Fragen
 
-1. **CAD-Werkzeug:** parametrisch per Code (OpenSCAD, CadQuery; der Runner baut und prüft) oder GUI (Fusion, FreeCAD)?
-2. **„mind. 2/3 der Schächte abgedeckt“:** Heißt das, Griffmulden schneiden höchstens 1/3 der Schachtbreite (87 mm) aus?
-3. **Fächer:** zwei Schächte (Tür / Schatz) oder Trennwände je Spiel/Erweiterung (bis zu 8 Fächer)?
-4. **Weitere Teile:** Würfel, Stufenzähler, Figuren mit in die Box?
-5. **Kartenmenge:** Stapeltiefe aller Tür- bzw. Schatzkarten in mm (oder Kartenzahl); mit oder ohne Hüllen?
+1. **„mind. 2/3 der Schächte abgedeckt“:** Heißt das, Griffmulden schneiden höchstens 1/3 der Schachtbreite (87 mm) aus?
+2. **Fächer:** zwei Schächte (Tür / Schatz) oder Trennwände je Spiel/Erweiterung (bis zu 8 Fächer)?
+3. **Weitere Teile:** Würfel, Stufenzähler, Figuren mit in die Box?
+4. **Kartenmenge:** Stapeltiefe aller Tür- bzw. Schatzkarten in mm (oder Kartenzahl); mit oder ohne Hüllen?
 
 Beantwortet: Innenmaße 184 × 131 × 64 mm · Karten 56 × 87 mm · hochkant auf der langen Kante,
-Wände ≥ 2/3 (ADR 0004) · Drucker egal, wird später gesucht (ADR 0004).
+Wände ≥ 2/3 (ADR 0004) · Drucker egal, wird später gesucht (ADR 0004) · OpenSCAD (ADR 0005).
 
 ## Umsetzung
 
