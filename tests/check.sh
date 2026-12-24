@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Self-test (idea 0001, ADR 0005): renders both parts with default values headless with OpenSCAD and checks them.
 # Fails on any ERROR, WARNING or failed assert, and when a bounding box does not fit.
+# Idea 0005: fit probe (tests/fit_probe.scad) — divider and card in the insert must not overlap it,
+# a divider moved 1 mm along the wall must. Runs in about 40 s.
 # Usage: tests/check.sh   (from anywhere; needs openscad and python3)
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -42,6 +44,43 @@ if [ -s "$tmp/divider.stl" ]; then
     python3 "$here/stl_bbox.py" divider "$tmp/divider.stl" \
         "$(dim divider slot_w)" "$(dim divider card_angle)" "$(dim divider wall_height)" "$(dim divider slot_d)" || fail=1
 fi
+
+# 3. fit probe (idea 0005): tests/fit_probe.scad renders insert ∩ probe from the model itself.
+#    Empty means CGAL reports only the outer volume ("Volumes: 1"); faces that merely touch
+#    (divider and card standing on the floor) have no volume and do not count.
+# probe NAME EXPECT [openscad -D options...]; EXPECT = empty | solid
+probe() {
+    local name="$1" expect="$2"; shift 2
+    local log="$tmp/probe-$name.log"
+    # an empty intersection may stop the export; that is a valid "empty", not an error
+    if ! openscad -o "$tmp/probe-$name.stl" "$@" "$here/fit_probe.scad" >"$log" 2>&1 \
+        && ! grep -qi "top level object is empty" "$log"; then
+        echo "FAIL probe $name: openscad exit code ≠ 0"; sed 's/^/    /' "$log"; fail=1; return 1
+    fi
+    # the intersection result is often not 2-manifold; only that warning is expected
+    if grep -E "ERROR|WARNING|Assertion" "$log" | grep -vq "2-manifold"; then
+        echo "FAIL probe $name:"; grep -E "ERROR|WARNING|Assertion" "$log" | grep -v "2-manifold" \
+            | sed 's/^/    /'; fail=1; return 1
+    fi
+    local vols
+    vols="$(grep -oE "Volumes: +[0-9]+" "$log" | grep -oE "[0-9]+$" | tail -1)"
+    local got=solid
+    if [ -z "$vols" ] || [ "$vols" -le 1 ]; then got=empty; fi
+    if [ "$got" != "$expect" ]; then
+        echo "FAIL probe $name: insert ∩ probe is $got, expected $expect ($(grep -o 'PROBE [^"]*' "$log"))"
+        fail=1; return 1
+    fi
+    echo "ok   probe $name ($got)"
+}
+
+# divider in the front, middle and back notch of both slots, one card per slot: no overlap
+probe fit empty -D 'probe="fit"'
+# counter probe: the same divider 1 mm along the wall overlaps the rack, so it is held in place
+for s in 0 1; do
+    for d in 1 -1; do
+        probe "shift-slot$s-${d}mm" solid -D 'probe="shift"' -D "slot=$s" -D "shift=$d"
+    done
+done
 
 if [ "$fail" -eq 0 ]; then echo "Selbsttest grün"; else echo "Selbsttest ROT"; fi
 exit "$fail"
