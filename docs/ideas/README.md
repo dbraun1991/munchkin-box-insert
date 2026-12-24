@@ -87,6 +87,7 @@ flowchart TD
 | [0012](0012-agents-md-teststuecke.md) | AGENTS.md: Teststücke und neue Selbsttest-Dauer | – | überschneidet sich mit 0008 |
 | [0013](0013-selbsttest-grenzen-aus-parametern.md) | Selbsttest: Box-Grenzen aus params.scad statt fest | – | – |
 | [0014](0014-trennwand-spielraum-clearance.md) | Trennwand: wenig Spielraum bei `divider_clearance` | – | nach dem Probedruck entscheiden |
+| [0015](0015-selbsttest-veraltete-druckdateien.md) | Selbsttest: veraltete Druckdateien in `stl/` erkennen | – | – |
 
 ## Umgesetzt
 
