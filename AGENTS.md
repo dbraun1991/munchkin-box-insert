@@ -19,7 +19,7 @@ AGENTS.md            — this file
 CLAUDE.md            — imports this file, so every Claude Code session here reads it
 docs/ideas/          — German idea backlog: NNNN-kebab.md, README.md = backlog + template,
                        RUNNER.md = runner protocol (same in every project)
-docs/sketches/        — throwaway concept sketches (not the project model)
+docs/sketches/       — throwaway concept sketches (not the project model)
 docs/adrs/           — decision records, English (immutable once accepted)
 .claude/commands/runner.md — the /runner command
 .claude/statusline.py      — status line; writes .runner/limits.json for the usage check
