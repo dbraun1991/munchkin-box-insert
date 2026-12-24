@@ -13,9 +13,10 @@
 // other flank returns steeply to the wall. A divider lies with its +Y face on such a flank at
 // both walls (the right rack is shifted in Y by slot width × tan(card_angle), so both walls
 // have a matching flank on the same line); its pointed ends fill the notch below that flank.
-// teeth_engaged = 2 adds a head on the -Y side of both ends that wraps the next tooth and
-// fills the next notch as well. Head on one side only, so the divider prints lying on its
-// flat +Y face without support.
+// ADR 0009: each divider end engages exactly one tooth; the divider prints lying on its flat
+// +Y face without support.
+//
+// ADR 0011: one form only — cards angled (card_angle), both slots in the same direction.
 
 /* [Part] */
 // Which part to render
@@ -36,7 +37,7 @@ box_clearance = 0.5; // [0:0.1:3]
 card_length = 87; // [50:0.5:120]
 // Card height when standing (mm)
 card_height = 56; // [30:0.5:100]
-// Card angle in plan view, 0 = parallel to the front/back wall (deg)
+// Card angle in plan view, measured against the front/back wall (deg)
 card_angle = 15; // [0:0.5:30]
 // Clearance card <-> tooth tips, in total, measured across after rotation (mm)
 card_clearance = 1; // [0:0.1:5]
@@ -54,8 +55,6 @@ tooth_depth = 1.5; // [0.5:0.1:4]
 tooth_pitch = 4; // [2:0.5:10]
 // Front and back wall thickness (mm)
 end_wall = 2; // [0.8:0.1:5]
-// Mirror the right slot (herringbone) instead of the same direction in both slots
-herringbone = false;
 
 /* [Lattice] */
 // Hexagon opening, across flats (mm)
@@ -66,14 +65,10 @@ hex_bar = 2; // [1:0.2:5]
 hex_rim = 4; // [2:0.5:10]
 
 /* [Divider] */
-// Divider thickness (mm)
-divider_thickness = 2; // [1:0.1:5]
+// Divider thickness, at least 0.8 x tooth pitch (mm)
+divider_thickness = 3.2; // [1:0.1:5]
 // Clearance divider <-> rack (mm)
 divider_clearance = 0.3; // [0:0.05:1]
-// Number of teeth a divider end engages
-teeth_engaged = 1; // [1, 2]
-// Material around the wrapped tooth for teeth_engaged = 2 (mm)
-divider_head_wall = 1; // [0.6:0.1:3]
 
 /* [Hidden] */
 $fn = 24;
@@ -98,7 +93,6 @@ echo(str("DIM insert=", insert_l, " x ", insert_w, " x ", insert_h,
 
 // ---------- parameter checks ----------
 assert(part == "insert" || part == "divider", "part must be insert or divider");
-assert(teeth_engaged == 1 || teeth_engaged == 2, "teeth_engaged must be 1 or 2");
 assert(insert_l <= box_length - 2 * box_clearance,
        str("insert length ", insert_l, " > box length - 2 x clearance"));
 assert(insert_w <= box_width - 2 * box_clearance,
@@ -114,6 +108,15 @@ assert(wall_height >= 2 / 3 * card_height,
 assert(tip_gap >= card_length * cos_a + card_clearance - 1e-6,
        "gap between opposite tooth tips too small for the card");
 assert(hex_opening + hex_bar > 0 && hex_rim > 0, "lattice values must be positive");
+// ADR 0009: a thick divider is easier to grip next to a card stack, so at least 0.8 x pitch
+assert(divider_thickness >= 0.8 * tooth_pitch - 1e-6,
+       str("divider thickness ", divider_thickness, " < 0.8 x tooth pitch (",
+           0.8 * tooth_pitch, ")"));
+// ADR 0009: the divider must fit into one notch, measured across in card direction
+assert(divider_thickness + divider_clearance <= tooth_pitch * cos_a + 1e-6,
+       str("divider thickness + clearance ", divider_thickness + divider_clearance,
+           " > tooth pitch x cos(card_angle) (", tooth_pitch * cos_a,
+           "): divider does not fit into a notch"));
 
 // ---------- 2D helpers ----------
 
@@ -171,12 +174,10 @@ module hex_holes_2d(sx, sy) {
 
 // ---------- insert ----------
 
-// x position of slot s (0 = left, 1 = right) and whether it is mirrored
+// x position of slot s (0 = left, 1 = right).
+// ADR 0011: both slots in the same direction, no mirrored (herringbone) slot.
 module place_slot(s) {
-    if (s == 1 && herringbone)
-        translate([slot_x[1] + slot_w, end_wall]) mirror([1, 0]) children();
-    else
-        translate([slot_x[s], end_wall]) children();
+    translate([slot_x[s], end_wall]) children();
 }
 
 // ADR 0007: floor as hexagon lattice with a solid rim, rack walls solid.
@@ -222,44 +223,17 @@ module insert() {
 // ---------- divider ----------
 
 // Divider outline in slot coordinates, standing in the notch at base y = y0 of the left rack.
+// ADR 0009: both ends engage one tooth each (fill the notch below the flank).
 module divider_2d(y0) {
     c = divider_clearance;
     y_top = y0 - c / cos_a;                 // +Y face, clearance below the tooth flank
-    reach = tooth_depth + c + divider_head_wall;
-    head_th = tooth_pitch * cos_a + divider_thickness;
     difference() {
         intersection() {
-            union() {
-                strip_2d(y_top, divider_thickness);
-                if (teeth_engaged == 2) intersection() {
-                    // head: covers the next notch below, at both ends
-                    strip_2d(y_top, head_th);
-                    union() {
-                        translate([-5, -slot_d]) square([5 + reach, 3 * slot_d]);
-                        translate([slot_w - reach, -slot_d]) square([5 + reach, 3 * slot_d]);
-                    }
-                }
-            }
+            strip_2d(y_top, divider_thickness);
             translate([c, -slot_d]) square([slot_w - 2 * c, 3 * slot_d]);
         }
         offset(r = c) slot_solids_2d();
-        if (teeth_engaged == 2) {
-            // Roof over the wrapped tooth: the tooth's lower flank would be a flat ceiling
-            // when the divider prints lying on its +Y face; a 45° gable avoids support.
-            gable_2d([0, y0 - tooth_pitch], 1, c);
-            gable_2d([slot_w, y0 + rack_shift - tooth_pitch], -1, c);
-        }
     }
-}
-
-// 45° gable over the lower flank of the tooth with base b (dir = side of the teeth)
-module gable_2d(b, dir, c) {
-    up = [sin(card_angle), -cos_a];          // print "up" = towards -Y face
-    along = [dir * cos_a, dir * sin(card_angle)];
-    p0 = b - c * along + c * up;
-    p1 = b + (tooth_depth / cos_a + c) * along + c * up;
-    half = norm(p1 - p0) / 2;
-    polygon([p0 - 0.01 * up, p1 - 0.01 * up, (p0 + p1) / 2 + half * up]);
 }
 
 // Divider lying on its flat +Y face, ready to print. ADR 0007: loose divider in the rack.

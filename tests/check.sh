@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Self-test (idea 0001, ADR 0005): renders all parts headless with OpenSCAD and checks them.
+# Self-test (idea 0001, ADR 0005): renders both parts with default values headless with OpenSCAD and checks them.
 # Fails on any ERROR, WARNING or failed assert, and when a bounding box does not fit.
 # Usage: tests/check.sh   (from anywhere; needs openscad and python3)
 set -u
@@ -27,27 +27,20 @@ render() {
 # value KEY from the DIM echo line of a log
 dim() { grep -o "DIM .*" "$tmp/$1.log" | grep -oE "$2=[0-9.e+-]+" | head -1 | cut -d= -f2; }
 
-# 1. default parameters: all three printed parts
-render insert         -D 'part="insert"'
-render divider-1-tooth -D 'part="divider"' -D teeth_engaged=1
-render divider-2-teeth -D 'part="divider"' -D teeth_engaged=2
+# 1. default parameters: the two printed parts (ADR 0009: one divider, one tooth;
+#    ADR 0011: one form only, angled, no parallel or herringbone cases)
+render insert  -D 'part="insert"'
+render divider -D 'part="divider"'
 
-# 2. parallel variant (card_angle = 0) with slim values must render as well
-slim=(-D card_angle=0 -D rack_wall=1.2 -D tooth_depth=1.0 -D card_clearance=0.5)
-render parallel-insert    -D 'part="insert"' "${slim[@]}"
-render parallel-divider-1 -D 'part="divider"' -D teeth_engaged=1 "${slim[@]}"
-render parallel-divider-2 -D 'part="divider"' -D teeth_engaged=2 "${slim[@]}"
-
-# 3. bounding boxes: insert fits the box (inside 184 x 131 x 64, 0.5 mm per side),
-#    each divider fits into a slot
+# 2. bounding boxes: insert fits the box (inside 184 x 131 x 64, 0.5 mm per side),
+#    the divider fits into a slot
 if [ -s "$tmp/insert.stl" ]; then
     python3 "$here/stl_bbox.py" insert "$tmp/insert.stl" 183 130 64 || fail=1
 fi
-for d in divider-1-tooth divider-2-teeth parallel-divider-1 parallel-divider-2; do
-    [ -s "$tmp/$d.stl" ] || continue
-    python3 "$here/stl_bbox.py" divider "$tmp/$d.stl" \
-        "$(dim "$d" slot_w)" "$(dim "$d" card_angle)" "$(dim "$d" wall_height)" "$(dim "$d" slot_d)" || fail=1
-done
+if [ -s "$tmp/divider.stl" ]; then
+    python3 "$here/stl_bbox.py" divider "$tmp/divider.stl" \
+        "$(dim divider slot_w)" "$(dim divider card_angle)" "$(dim divider wall_height)" "$(dim divider slot_d)" || fail=1
+fi
 
 if [ "$fail" -eq 0 ]; then echo "Selbsttest grün"; else echo "Selbsttest ROT"; fi
 exit "$fail"

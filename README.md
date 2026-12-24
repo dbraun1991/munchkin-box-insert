@@ -19,14 +19,10 @@ Druckfertige Dateien in [stl/](stl/), erzeugt aus dem Modell
 | Datei | Teil | Anzahl |
 |---|---|---|
 | `stl/insert.stl` | Einsatz, Boden unten | 1 |
-| `stl/divider-1-tooth.stl` | Trennwand, Enden greifen in 1 Zacken, liegend | 6 + 2 Ersatz |
-| `stl/divider-2-teeth.stl` | Trennwand, Enden greifen in 2 Zacken, liegend | 6 + 2 Ersatz |
+| `stl/divider.stl` | Trennwand, 3,2 mm dick, Enden greifen in je einen Zacken, liegend | 6 + 2 Ersatz |
 
 - Links stehen die Türkarten, rechts die Schatzkarten, je 4 Fächer (Grundspiel + 3 Erweiterungen),
   also 3 Trennwände pro Schacht: **6 Trennwände plus 2 Ersatz**.
-- Trennwände gibt es in zwei Varianten. Zuerst je eine von beiden probedrucken und die nehmen, die
-  besser im Raster sitzt; davon dann alle 8 drucken. Die 2-Zacken-Variante hat an beiden Enden einen
-  Kopf auf einer Seite; auf dieser Seite bleiben neben der Trennwand etwa 4 mm frei.
 - Die Trennwand liegt mit der glatten Seite auf dem Druckbett, ohne Stützmaterial. Eingesetzt wird sie
   schräg, im Winkel der Karten (15°), von oben ins Zahnraster.
 - Alle Maße (Box, Karten, Wände, Raster, Gitter, Spiel) sind Parameter oben in der `.scad`-Datei und
@@ -35,9 +31,8 @@ Druckfertige Dateien in [stl/](stl/), erzeugt aus dem Modell
 STL-Dateien neu erzeugen (OpenSCAD 2021.01 oder neuer):
 
 ```sh
-openscad -o stl/insert.stl          -D 'part="insert"' src/munchkin-box-insert.scad
-openscad -o stl/divider-1-tooth.stl -D 'part="divider"' -D teeth_engaged=1 src/munchkin-box-insert.scad
-openscad -o stl/divider-2-teeth.stl -D 'part="divider"' -D teeth_engaged=2 src/munchkin-box-insert.scad
+openscad -o stl/insert.stl  -D 'part="insert"'  src/munchkin-box-insert.scad
+openscad -o stl/divider.stl -D 'part="divider"' src/munchkin-box-insert.scad
 openscad -o docs/images/insert.png --imgsize=1600,1200 --viewall --autocenter \
          --camera=0,0,0,55,0,25,0 -D 'part="insert"' src/munchkin-box-insert.scad
 ```
