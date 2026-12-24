@@ -1,9 +1,9 @@
 # 0008: AGENTS.md: Selbsttest-Dauer und `fit_probe.scad` nachtragen
 
-Status: Agent Ready · Value: 3 · Stand: 2026-12-24
+Status: Klärung nötig · Value: 3 · Stand: 2026-12-24
 Quelle: Runner, 2026-12-23, bei Idee 0005
 Berührt: AGENTS.md
-Konflikte: –
+Konflikte: Idee 0009 (Selbsttest dauert seitdem etwa 23 s, Kriterium verlangt „about 40 s“)
 Hängt ab von: Idee 0005
 
 ## Idee
@@ -21,7 +21,10 @@ Hängt ab von: Idee 0005
 
 ## Offene Fragen
 
-Keine.
+- **Runner, 2026-12-24:** „about 23 s“ statt „about 40 s“ in AGENTS.md eintragen? (ja / nein)
+  Grund: Seit Idee 0009 läuft der Selbsttest parallel, am 2026-12-24 gemessen: 23 s; „about 40 s“ wäre falsch.
+  Die übrigen Kriterien sind klar. An AGENTS.md wurde nichts geändert. Die Teststücke aus Idee 0012 sind
+  hier nicht enthalten.
 
 ## Umsetzung
 

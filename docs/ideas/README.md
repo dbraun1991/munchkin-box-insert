@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0008](0008-agents-md-selbsttest-passprobe.md) | AGENTS.md: Selbsttest-Dauer und `fit_probe.scad` nachtragen | 3 | – |
 
 ## In Arbeit
 
@@ -78,6 +77,7 @@ flowchart TD
 
 | # | Idee | Value | Frage |
 |---|---|---|---|
+| [0008](0008-agents-md-selbsttest-passprobe.md) | AGENTS.md: Selbsttest-Dauer und `fit_probe.scad` nachtragen | 3 | „about 23 s“ statt „about 40 s“ eintragen? (ja / nein) |
 
 ## Rohideen
 
