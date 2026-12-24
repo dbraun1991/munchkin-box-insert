@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0001](0001-kartenhalter-fuer-die-box.md) | Kartenhalter für die Aufbewahrungsbox | 9 | ADR 0004–0008; danach Selbsttest in AGENTS.md eintragen |
 
 ## In Arbeit
 
@@ -84,11 +83,14 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung als Open Source auf Thingiverse | – | hängt ab von 0001 (0003 umgesetzt) |
+| [0004](0004-readme-stand-und-aufbau-aktualisieren.md) | README: „Stand“ und „Aufbau“ nach dem Modell aktualisieren | – | Runner, bei 0001 |
+| [0005](0005-selbsttest-passprobe-trennwand.md) | Selbsttest: Passprobe Trennwand im Raster | – | Runner, bei 0001 |
 
 ## Umgesetzt
 
 | # | Idee | Value | Datum · Ergebnis |
 |---|---|---|---|
+| [0001](0001-kartenhalter-fuer-die-box.md) | Kartenhalter für die Aufbewahrungsbox | 9 | 2026-12-23 · Modell, 3 STL, Selbsttest `tests/check.sh` (grün; in AGENTS.md eintragen), README „Drucken“ |
 | [0003](0003-lizenz-cc-by-4.md) | Lizenz auf CC BY 4.0 umstellen | 5 | 2026-12-23 · LICENSE = CC BY 4.0, README-Abschnitt Lizenz |
 
 ## Verworfen

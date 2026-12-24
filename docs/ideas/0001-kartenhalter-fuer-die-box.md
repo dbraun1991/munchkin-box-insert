@@ -1,6 +1,6 @@
 # 0001: Kartenhalter für die Aufbewahrungsbox
 
-Status: Agent Ready · Value: 9 · Stand: 2026-12-23
+Status: Umgesetzt · Value: 9 · Stand: 2026-12-23
 Quelle: Diktat 2026-12-23, Foto docs/images/box-view.jpeg, Skizze docs/images/draufsicht.jpeg
 Berührt: README.md; neu: src/munchkin-box-insert.scad, stl/*.stl, tests/check.sh, tests/stl_bbox.py, docs/images/insert.png
 Konflikte: –
@@ -115,4 +115,58 @@ Kartenmenge: nicht nötig.
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-23.
+
+**Dateien**
+- `src/munchkin-box-insert.scad` (neu): parametrisches Modell. Alle Maße oben als Customizer-Parameter
+  mit den Standardwerten aus den Kriterien, dazu `divider_head_wall` = 1 mm (Wandstärke des Kopfs der
+  2-Zacken-Trennwand, sonst unbestimmtes Maß). `part` = `insert` | `divider`. Einsatz 182,07 × 130 × 42 mm,
+  Schacht 88,04 mm zwischen den Wandflächen, 85,04 mm zwischen den Zahnspitzen, 126 mm tief. Boden und
+  Stirnwände Wabengitter (10/2 mm, Rand 4 mm je Schachtfeld), Rasterwände voll, keine Griffmulden.
+  `assert()` für alle vier Regeln plus `part`/`teeth_engaged`. Kommentare `ADR 0004/0005/0007/0008`.
+- `stl/insert.stl`, `stl/divider-1-tooth.stl`, `stl/divider-2-teeth.stl` (neu), mit der OpenSCAD-CLI
+  erzeugt (Befehle im README).
+- `tests/check.sh`, `tests/stl_bbox.py` (neu): Selbsttest.
+- `docs/images/insert.png` (neu): Renderbild aus dem Modell.
+- `README.md`: Abschnitt `## Drucken`.
+
+**Verbindung Trennwand–Raster (gewählt, wie in den Kriterien verlangt)**
+- Sägezähne, asymmetrisch: die untere Flanke (Richtung −Y) jedes Zahns läuft genau im Kartenwinkel,
+  die andere geht steil zur Wand zurück. Das Raster der rechten Wand eines Schachts ist um
+  Schachtbreite × tan(15°) ≈ 23,6 mm (mod 4 mm) versetzt, damit an beiden Wänden eine passende Flanke auf
+  derselben Linie liegt. Die Trennwand liegt mit ihrer +Y-Seite (0,3 mm Spiel) an diesen Flanken an,
+  ihre Enden füllen spitz die Kerbe darunter. Verschiebbar in 4-mm-Schritten, versetzt sitzt sie fest.
+- `teeth_engaged` = 2: an beiden Enden ein Kopf auf der −Y-Seite, der den nächsten Zahn umgreift und in
+  die nächste Kerbe reicht; über dem umgriffenen Zahn ein 45°-Giebel statt einer flachen Decke. Kopf
+  nur auf einer Seite → die Trennwand liegt flach mit der +Y-Seite auf dem Bett, ohne Stütze.
+  **Folge:** der Kopf ragt 1,3 mm über die Zahnspitzenlinie, Karten auf der Kopfseite halten an den
+  Enden ca. 4 mm Abstand zur Trennwand (pro 2-Zacken-Trennwand ca. 4 mm weniger Stapeltiefe). Anders
+  geht es mit 2 mm Wandstärke bei 4 mm Rasterabstand nicht: wer zwei Zähne greift, muss um einen Zahn
+  herum. Nach dem Probedruck entscheiden.
+- **`herringbone` = false** (gleiche Richtung) als Standard: Mit dieser Verbindung sind beide Schächte
+  dann reine Verschiebungen voneinander, jede Trennwand passt ohne Wenden in jeden Schacht. Fischgrät
+  (`true`) funktioniert ebenso (geprüft); die Trennwände für den rechten Schacht werden dann umgedreht
+  eingesetzt (das Profil ist über die Höhe gleich, umgedreht = gespiegelt).
+- `card_angle` gilt in der Draufsicht gegen die Stirnwände (0° = Karten parallel zur Vorder-/Rückwand,
+  quer zu den Rasterwänden); so entsteht mit 0 die parallele Variante.
+
+**Prüfung**
+- `tests/check.sh`: **grün** — rendert Einsatz, beide Trennwände sowie card_angle = 0 mit Wänden 1,2 /
+  Zähnen 1,0 / Spiel 0,5 (alle drei Teile) ohne ERROR/WARNING; Bounding Box Einsatz 182,07 × 130,00 ×
+  42,00 ≤ 183 × 130 × 64; Trennwände 90,24 × 40 × 2,00 bzw. 91,17 × 40 × 5,86 passen in einen Schacht
+  (Länge ≤ Schachtbreite/cos α + Dicke·tan α, Höhe ≤ Wandhöhe). Laufzeit ca. 12 s.
+- `assert` geprüft durch falsche Werte: `wall_height=30` und `box_length=170` brechen mit Fehlermeldung ab
+  (Exit 1).
+- Passprobe (einmalig, Hilfsdatei außerhalb des Repos): Trennwand-Profil (1 und 2 Zacken) im Einsatz an
+  Rasterpositionen y = 8, 40, 100 mm, beide Schächte, gleiche Richtung und Fischgrät, auch card_angle = 0
+  schlank → Schnittmenge mit dem Einsatz leer; 1 mm neben einer Rasterposition → Kollision (sitzt also
+  fest im Raster). Karten 87 × 0,3 × 56 bei 15° zwischen den Zahnspitzen → keine Kollision.
+- Druckorientierung der Trennwände per Renderbild und Bounding Box geprüft (flache Seite bei z = 0, Kopf
+  nach oben). Preview: Einsatz mit `render()` ca. 7 s.
+- Nur OpenSCAD 2021.01 benutzt (lokal installiert, damit gerendert).
+
+**Nicht geprüft:** echter Druck (Passung im Raster, Spiel 0,3 mm, Halt von 1 vs. 2 Zacken, dünne Spitzen
+am Kopf der 2-Zacken-Variante), Passung in der echten Box, Thingiverse-Customizer.
+**Nicht angepasst:** README-Abschnitt „Stand“ („Noch kein Modell“) und „Aufbau“ (ohne `src/`, `stl/`,
+`tests/`) — nicht in den Kriterien, siehe Rohidee 0004. Selbsttest in AGENTS.md → „Runner settings“
+eintragen: `tests/check.sh` (macht die Hauptsitzung).

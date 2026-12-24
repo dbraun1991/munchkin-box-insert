@@ -1,0 +1,86 @@
+solid OpenSCAD_Model
+  facet normal -0 -1 0
+    outer loop
+      vertex 90.6594 0 9.80325e-06
+      vertex 89.3197 0 2
+      vertex 0.423251 0 -2.87725e-06
+    endloop
+  endfacet
+  facet normal -0 -1 0
+    outer loop
+      vertex 89.3197 0 2
+      vertex 0.691202 0 2
+      vertex 0.423251 0 -2.87725e-06
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0.423251 40 -2.87725e-06
+      vertex 89.3197 40 2
+      vertex 90.6594 40 9.80325e-06
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0.423251 40 -2.87725e-06
+      vertex 0.691202 40 2
+      vertex 89.3197 40 2
+    endloop
+  endfacet
+  facet normal 0.830826 0 0.556532
+    outer loop
+      vertex 90.6594 0 9.80325e-06
+      vertex 89.3197 40 2
+      vertex 89.3197 0 2
+    endloop
+  endfacet
+  facet normal 0.830826 -0 0.556532
+    outer loop
+      vertex 90.6594 0 9.80325e-06
+      vertex 90.6594 40 9.80325e-06
+      vertex 89.3197 40 2
+    endloop
+  endfacet
+  facet normal 1.40526e-07 0 -1
+    outer loop
+      vertex 0.423251 0 -2.87725e-06
+      vertex 90.6594 40 9.80325e-06
+      vertex 90.6594 0 9.80325e-06
+    endloop
+  endfacet
+  facet normal 1.40526e-07 0 -1
+    outer loop
+      vertex 0.423251 0 -2.87725e-06
+      vertex 0.423251 40 -2.87725e-06
+      vertex 90.6594 40 9.80325e-06
+    endloop
+  endfacet
+  facet normal -0.991144 0 0.132789
+    outer loop
+      vertex 0.691202 0 2
+      vertex 0.423251 40 -2.87725e-06
+      vertex 0.423251 0 -2.87725e-06
+    endloop
+  endfacet
+  facet normal -0.991144 0 0.132789
+    outer loop
+      vertex 0.691202 0 2
+      vertex 0.691202 40 2
+      vertex 0.423251 40 -2.87725e-06
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 89.3197 0 2
+      vertex 0.691202 40 2
+      vertex 0.691202 0 2
+    endloop
+  endfacet
+  facet normal 0 -0 1
+    outer loop
+      vertex 89.3197 0 2
+      vertex 89.3197 40 2
+      vertex 0.691202 40 2
+    endloop
+  endfacet
+endsolid OpenSCAD_Model
