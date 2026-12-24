@@ -27,8 +27,11 @@ Druckfertige Dateien in [stl/](stl/), erzeugt mit Standardwerten aus
 
 | Datei | Teil | Anzahl |
 |---|---|---|
-| `stl/insert.stl` | Einsatz, Boden unten | 1 |
-| `stl/divider.stl` | Trennwand, 3,2 mm dick, Enden greifen in je einen Zacken, liegend | 6 + 2 Ersatz |
+| `stl/insert.stl` oder `stl/insert.3mf` | Einsatz, Boden unten | 1 |
+| `stl/divider.stl` oder `stl/divider.3mf` | Trennwand, 3,2 mm dick, Enden greifen in je einen Zacken, liegend | 6 + 2 Ersatz |
+
+STL und 3MF enthalten dasselbe Teil, eine der beiden Dateien genügt. 3MF speichert die Einheit (mm) mit
+und ist beim Einsatz deutlich kleiner. Die Teststücke gibt es nur als STL.
 
 **Zuerst die Teststücke drucken**, dann erst den ganzen Satz. Sie sind aus dem echten Modell
 geschnitten und zeigen, ob das Spiel zum eigenen Drucker passt:
@@ -50,7 +53,7 @@ Was man prüft, und welcher Wert in [src/params.scad](src/params.scad) sonst ge�
 `box_clearance` ändert nur die Breite (130 mm). Die Länge (182 mm) ergibt sich aus den Karten und hat in
 der 184 mm langen Box schon knapp 1 mm Luft je Seite. Ab
 `divider_clearance` = 0,4 lässt sich die Trennwand im Raster gut 1 mm verschieben; der Selbsttest wird
-dann rot. Nach einer Änderung die STL-Dateien neu erzeugen
+dann rot. Nach einer Änderung die Druckdateien neu erzeugen
 (unten) und das betroffene Teststück noch einmal drucken.
 
 Für den ganzen Satz:
@@ -63,11 +66,13 @@ Für den ganzen Satz:
   [src/params.scad](src/params.scad); dort werden sie geändert und gelten dann für Einsatz und
   Trennwand gleichermaßen. Gemeinsame Geometrie (Zahnraster) liegt in `src/common.scad`.
 
-STL-Dateien neu erzeugen (OpenSCAD 2021.01 oder neuer):
+Druckdateien (STL und 3MF) neu erzeugen (OpenSCAD 2021.01 oder neuer):
 
 ```sh
 openscad -o stl/insert.stl  src/insert.scad
 openscad -o stl/divider.stl src/divider.scad
+openscad -o stl/insert.3mf  src/insert.scad
+openscad -o stl/divider.3mf src/divider.scad
 openscad -o stl/test-rack.stl    src/test_rack.scad
 openscad -o stl/test-divider.stl src/test_divider.scad
 openscad -o stl/test-frame.stl   src/test_frame.scad

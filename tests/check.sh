@@ -3,6 +3,7 @@
 # Fails on any ERROR, WARNING or failed assert, and when a bounding box does not fit.
 # Idea 0005: fit probe (tests/fit_probe.scad) — divider and card in the insert must not overlap it,
 # a divider moved 1 mm along the wall must.
+# Idea 0011: the 3MF print files in stl/ must have the same bounding box as the STL files.
 # Idea 0009: also renders the three test pieces; independent renders run in parallel, at most
 # max_jobs at a time.
 # Usage: tests/check.sh   (from anywhere; needs openscad and python3)
@@ -74,6 +75,11 @@ fi
 if [ -s "$tmp/test_frame.stl" ]; then
     python3 "$here/stl_bbox.py" insert "$tmp/test_frame.stl" 183 130 64 || fail=1
 fi
+
+# delivered print files (idea 0011): 3MF and STL of a part have the same bounding box
+for part in insert divider; do
+    python3 "$here/stl_bbox.py" same "$here/../stl/$part.stl" "$here/../stl/$part.3mf" || fail=1
+done
 
 # 3. fit probe (idea 0005): tests/fit_probe.scad renders insert ∩ probe from the model itself.
 #    Empty means CGAL reports only the outer volume ("Volumes: 1"); faces that merely touch
