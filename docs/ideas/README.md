@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0010](0010-druckeinstellungen-und-status.md) | README: Druckeinstellungen und Status-Checkliste | 6 | hängt ab von 0009 |
 | [0011](0011-3mf-dateien.md) | Druckdateien zusätzlich als 3MF | 4 | – |
 | [0008](0008-agents-md-selbsttest-passprobe.md) | AGENTS.md: Selbsttest-Dauer und `fit_probe.scad` nachtragen | 3 | – |
 
@@ -101,6 +100,7 @@ flowchart TD
 | [0005](0005-selbsttest-passprobe-trennwand.md) | Selbsttest: Passprobe Trennwand im Raster | 6 | 2026-12-23 · `tests/fit_probe.scad` + Abschnitt 3 in `check.sh`: Passprobe, Gegenprobe ±1 mm, Karten-Probe; grün in 39 s |
 | [0004](0004-readme-stand-und-aufbau-aktualisieren.md) | README „Stand“ und „Aufbau“ nach dem Modell aktualisieren | 4 | 2026-12-23 · README „Stand“ (fertig, nicht gedruckt, ADR 0009, Bild) und „Aufbau“ (src, stl, tests, sketches, images) |
 | [0009](0009-probedruck-teststueck.md) | Kleines Teststück vor dem großen Druck | 8 | 2026-12-24 · 3 Teststücke (`src/test_*.scad`, `stl/test-*.stl`), README „Drucken“, Selbsttest parallel, grün in 23 s |
+| [0010](0010-druckeinstellungen-und-status.md) | README: Druckeinstellungen und Status-Checkliste | 6 | 2026-12-24 · README „Druckeinstellungen“ (noch nicht erprobt) und Checkliste in „Stand“, Selbsttest grün |
 
 ## Verworfen
 

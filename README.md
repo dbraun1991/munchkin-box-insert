@@ -10,6 +10,14 @@ Modell, STL-Dateien und Selbsttest sind fertig; gedruckt ist noch nichts. Die Tr
 einen Zahn des Rasters und ist 3,2 mm dick ([ADR 0009](docs/adrs/0009-divider-one-tooth-min-thickness.md)).
 Ansicht: [docs/images/insert.png](docs/images/insert.png).
 
+- [x] Modell
+- [x] STL-Dateien
+- [x] Selbsttest
+- [ ] Teststücke gedruckt
+- [ ] Trennwand und Karte passen ins gedruckte Teststück
+- [ ] Passrahmen passt in die Box
+- [ ] Voller Satz gedruckt und passt
+
 ## Drucken
 
 ![Einsatz, aus dem Modell gerendert](docs/images/insert.png)
@@ -72,6 +80,23 @@ Selbsttest (rendert alle Teile, prüft Maße und Fehlermeldungen, endet mit „S
 ```sh
 tests/check.sh
 ```
+
+### Druckeinstellungen
+
+Startwerte, **noch nicht im Druck erprobt**:
+
+| Einstellung | Wert |
+|---|---|
+| Material | PLA (die Box steht drinnen) |
+| Düse | 0,4 mm |
+| Schichthöhe | 0,2 mm |
+| Wandlinien | 3 |
+| Infill | 15 % |
+| Stützmaterial | keins |
+| Ausrichtung | Einsatz mit dem Boden nach unten, Trennwand liegend |
+| Druckbett | mindestens 185 × 135 mm |
+
+Gewicht in PLA, massiv gerechnet: Einsatz ca. 101 g, je Trennwand ca. 14 g. Mit 15 % Infill wird es weniger.
 
 ## Aufbau
 

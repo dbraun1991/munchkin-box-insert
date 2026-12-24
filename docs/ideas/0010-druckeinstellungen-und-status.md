@@ -1,6 +1,6 @@
 # 0010: README: Druckeinstellungen und Status-Checkliste
 
-Status: Agent Ready · Value: 6 · Stand: 2026-12-24
+Status: Umgesetzt · Value: 6 · Stand: 2026-12-24
 Quelle: Diktat 2026-12-24, Analyse der Projekte four-/five-bolt-chain-guard
 Berührt: README.md
 Konflikte: –
@@ -25,4 +25,12 @@ Keine. Freigegeben (Nutzer, 2026-12-24: „Alle drei munchkin ideen freigeben, p
 
 ## Umsetzung
 
-(trägt der Runner ein)
+Runner, 2026-12-24.
+
+- **README „Stand“:** Checkliste mit 7 Punkten; abgehakt sind nur Modell, STL-Dateien und Selbsttest.
+- **README „Drucken“:** neuer Unterabschnitt „Druckeinstellungen“ mit allen Werten, als „noch nicht im Druck erprobt“ gekennzeichnet.
+- **Test:** `tests/check.sh` vorher und nachher grün.
+- **Kriterien geprüft:** alle 5 STL-Dateien neu gerendert und byte-gleich mit `stl/` ✓ · Einsatz 182,1 × 130 mm, passt auf
+  185 × 135 mm ✓ · Gewicht aus dem STL-Volumen mit 1,24 g/cm³: Einsatz 81,3 cm³ = 100,8 g, Trennwand 11,4 cm³ = 14,1 g ✓.
+- **Nicht geprüft:** echter Druck; die Druckeinstellungen sind Startwerte. Die übrigen Punkte der Checkliste hakt der Nutzer nach dem
+  Druck ab.
