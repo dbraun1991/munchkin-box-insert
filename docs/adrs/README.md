@@ -16,3 +16,4 @@ Format: `NNNN-kurzer-titel.md` mit Status, Context, Decision, Consequences.
 | [0005](0005-openscad-parametric-model.md) | Parametrisches Modell in OpenSCAD | Accepted |
 | [0006](0006-license-cc-by-4.md) | Lizenz CC BY 4.0, Beschreibung englisch und deutsch | Accepted |
 | [0007](0007-loose-dividers-in-tooth-rack-lattice.md) | Lose Trennwände im Zahnraster, Gitter in Boden und Stirnwänden, keine Griffmulden | Accepted |
+| [0008](0008-cards-angled-15-degrees.md) | Karten in der Draufsicht 15° schräg | Accepted |
