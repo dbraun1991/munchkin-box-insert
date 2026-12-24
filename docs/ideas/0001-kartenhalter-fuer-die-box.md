@@ -37,16 +37,14 @@ Hängt ab von: –
 
 ## Offene Fragen
 
-1. ~~Innenmaße der Box~~ — beantwortet: 184 × 131 × 64 mm (siehe Idee).
-2. ~~Kartenmaß~~ — beantwortet: 56 × 87 mm. Offen: Stapelhöhe aller Tür- bzw. Schatzkarten (Grundspiel + 3 Erweiterungen) in mm? Mit oder ohne Hüllen?
-7. ~~Flach wie im Foto?~~ — nein, hochkant. Noch offen: Ist die Anordnung im Foto die „grobe Idee“ (zwei Stapel hinten, flach)? Was kommt in den freien vorderen Teil? Sollen Grundspiel und Erweiterungen getrennt liegen?
-3. Sollen außer Karten noch andere Teile hinein (Würfel, Stufenzähler, Spielfiguren)?
-4. ~~Flach oder hochkant?~~ — entschieden: hochkant auf der langen Kante (ADR 0004).
-5. CAD-Werkzeug: parametrisch per Code (z. B. OpenSCAD, CadQuery; der Runner kann es bauen und testen) oder von dir in einem GUI-Programm (Fusion, FreeCAD)?
-6. ~~Drucker~~ — egal, wird später gesucht (ADR 0004).
+1. **CAD-Werkzeug:** parametrisch per Code (OpenSCAD, CadQuery; der Runner baut und prüft) oder GUI (Fusion, FreeCAD)?
+2. **„mind. 2/3 der Schächte abgedeckt“:** Heißt das, Griffmulden schneiden höchstens 1/3 der Schachtbreite (87 mm) aus?
+3. **Fächer:** zwei Schächte (Tür / Schatz) oder Trennwände je Spiel/Erweiterung (bis zu 8 Fächer)?
+4. **Weitere Teile:** Würfel, Stufenzähler, Figuren mit in die Box?
+5. **Kartenmenge:** Stapeltiefe aller Tür- bzw. Schatzkarten in mm (oder Kartenzahl); mit oder ohne Hüllen?
 
-8. „mind. 2/3 der Schächte abgedeckt“: Heißt das, Griffmulden dürfen höchstens 1/3 der Schachtbreite (87 mm) ausschneiden? Oder etwas anderes?
-9. Fächer: zwei Schächte (Tür / Schatz) oder Trennwände je Spiel/Erweiterung?
+Beantwortet: Innenmaße 184 × 131 × 64 mm · Karten 56 × 87 mm · hochkant auf der langen Kante,
+Wände ≥ 2/3 (ADR 0004) · Drucker egal, wird später gesucht (ADR 0004).
 
 ## Umsetzung
 
