@@ -12,3 +12,4 @@ Format: `NNNN-kurzer-titel.md` mit Status, Context, Decision, Consequences.
 | [0001](0001-idea-backlog-with-runner-agent.md) | Ideen-Backlog mit Runner-Agent (`/runner`) | Accepted |
 | [0002](0002-main-session-directs-the-backlog.md) | Hauptsitzung führt den Backlog (Value, Kriterien), schreibt keinen Code | Accepted |
 | [0003](0003-runner-parallel-waves-and-lock.md) | Runner may run parallel waves of sub-agents; one runner at a time (lock) | Accepted |
+| [0004](0004-cards-stand-on-long-edge.md) | Karten stehen auf der langen Kante, Wände decken mind. 2/3 der Kartenhöhe | Accepted |
