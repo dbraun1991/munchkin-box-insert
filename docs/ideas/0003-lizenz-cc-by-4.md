@@ -1,6 +1,6 @@
 # 0003: Lizenz auf CC BY 4.0 umstellen
 
-Status: Agent Ready · Value: 5 · Stand: 2026-12-23
+Status: In Arbeit (Runner, 2026-12-23 14:24) · Value: 5 · Stand: 2026-12-23
 Quelle: Diktat 2026-12-23, ADR 0006
 Berührt: LICENSE, README.md
 Konflikte: –

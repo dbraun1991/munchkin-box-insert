@@ -40,3 +40,13 @@ claude
   zwei Runner auf einmal verhindert die Sperre `.runner/lock` ([ADR 0003](docs/adrs/0003-runner-parallel-waves-and-lock.md)).
 - Jede umgesetzte Idee wird ein eigener git-Commit; **pushen machst du.**
 - Protokoll: [docs/ideas/RUNNER.md](docs/ideas/RUNNER.md) (in allen devland-Projekten gleich).
+
+## Lizenz
+
+Dieses Projekt (Modell, STL-Dateien, Bilder, Dokumentation) steht unter der Lizenz
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); „Munchkin“ benennt nur das Spiel, zu dem
+der Einsatz passt, Logos oder Kartenmotive des Spiels sind nicht enthalten.
+
+This project (model, STL files, images, documentation) is licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); "Munchkin" only names the game the insert
+fits, and no logos or card art from the game are included.

@@ -2,9 +2,9 @@
 
 Status: Rohidee · Value: – · Stand: 2026-12-23
 Quelle: Diktat 2026-12-23, Foto docs/images/box-view.jpeg, Skizze docs/images/draufsicht.jpeg
-Berührt: – (neu: OpenSCAD-Modell, STL, Selbsttest; Pfade legen die Kriterien fest)
+Berührt: README.md; neu: src/munchkin-box-insert.scad, stl/*.stl, tests/check.sh, tests/stl_bbox.py
 Konflikte: –
-Entscheidungen: ADR 0004 (Karten hochkant auf der langen Kante, Wände ≥ 2/3 Kartenhöhe), ADR 0005 (OpenSCAD)
+Entscheidungen: ADR 0004 (Karten hochkant auf der langen Kante, Wände ≥ 2/3 Kartenhöhe), ADR 0005 (OpenSCAD), ADR 0007 (Trennwände im Raster, Gitter)
 Hängt ab von: –
 
 ## Idee
@@ -51,32 +51,57 @@ Hängt ab von: –
 
 ## Akzeptanzkriterien
 
-(fehlt — vor „Agent Ready“ eintragen)
+Entwurf, Standardwerte stehen unter Vorbehalt von Frage 1.
+
+**Modell** `src/munchkin-box-insert.scad` (ADR 0005, 0007)
+- Alle Maße sind Parameter oben in der Datei, mit Customizer-Kommentaren, Standardwerte:
+  - Box innen 184 × 131 × 64 mm, Abstand Einsatz–Box je Seite mind. 0,5 mm
+  - Karte 87 mm lang × 56 mm hoch, Spiel Karte–Zahnspitzen 0,5 mm (gesamt)
+  - Boden 2 mm, Wandhöhe über Boden 40 mm
+  - Rasterwände (Außenwand links, Mittelwand, Außenwand rechts) 1,2 mm voll, Zahnrippen 1,0 mm tief,
+    Rasterabstand 4 mm, senkrecht über die ganze Schachttiefe
+  - Stirnwände (vorn, hinten) 2 mm
+  - Gitter: Waben, Öffnung 10 mm, Stege 2 mm, voller Rand 4 mm
+  - Trennwand 2 mm dick, Spiel im Raster 0,3 mm, `teeth_engaged` = 1 oder 2
+  - `part` = `insert` | `divider` (Customizer-Auswahl)
+- Einsatz: zwei Schächte (links Tür, rechts Schatz), Zahnraster an beiden Außenwänden innen und an
+  beiden Seiten der Mittelwand; Rasterwände voll; Boden, Stirnwände als Wabengitter mit vollem Rand;
+  keine Griffmulden.
+- Trennwand: flacher Streifen, so hoch wie die Wände, Enden spitz passend zum Zahnprofil, greifen je
+  nach `teeth_engaged` in einen oder zwei Zähne; ohne Stützmaterial liegend druckbar.
+- `assert()` im Modell, das bei falschen Parametern abbricht:
+  - Einsatz außen ≤ Box innen − 2 × 0,5 mm in Länge und Breite; Höhe ≤ 64 mm
+  - Boden + Kartenhöhe ≤ 64 mm (Deckel geht zu)
+  - Wandhöhe ≥ 2/3 × Kartenhöhe (ADR 0004)
+  - Abstand zwischen gegenüberliegenden Zahnspitzen ≥ Kartenlänge + Spiel
+- Nur Funktionen, die OpenSCAD 2021.01 kann. Kommentare `ADR NNNN: …` an den Stellen, die eine
+  Entscheidung umsetzen.
+
+**Druckdateien** `stl/` — erzeugt mit der OpenSCAD-Kommandozeile, nicht von Hand
+- `insert.stl` (Boden unten), `divider-1-tooth.stl`, `divider-2-teeth.stl` (liegend).
+
+**Selbsttest** `tests/check.sh`
+- Rendert alle drei Teile headless in ein temporäres Verzeichnis; Exit ≠ 0 bei ERROR, WARNING oder
+  fehlgeschlagenem `assert`.
+- `tests/stl_bbox.py` (nur Python-Standardbibliothek, ASCII- und Binär-STL) prüft die Bounding Box:
+  Einsatz ≤ 183 × 130 × 64 mm; jede Trennwand passt in einen Schacht.
+- Läuft grün durch.
+
+**README.md** — Abschnitt `## Drucken` (deutsch): welche Dateien, wie viele Trennwände
+(6 + 2 Ersatz, Variante nach Probedruck), wie man die STLs neu erzeugt und den Selbsttest startet.
 
 ## Offene Fragen
 
-1. **Deutung der Skizze:** lose Trennwände mit spitzen Enden, die in ein senkrechtes Zickzack-Raster an
-   Außenwänden und Mittelwand greifen, verschiebbar in Rasterschritten. Stimmt das?
-2. **Ein oder zwei Zacken:** vom Nutzer noch offen. [Vorschlag] Als Parameter bauen (`teeth_engaged`
-   = 1 oder 2), der Runner liefert beide Varianten als STL, entschieden wird nach einem Probedruck.
-3. **Gitter:**
-   - [Vorschlag] Wabenmuster (Sechsecke), Öffnung 10 mm, Stege 2 mm, umlaufender voller Rand 4 mm.
-     Waben statt Rechteckgitter, damit die Kartenkante auf dem Boden immer auf Stegen aufliegt und
-     nicht in eine Rille rutscht.
-   - Welche Flächen? [Vorschlag] Boden, Vorder- und Rückwand als Gitter; die Wände mit Zickzack-Raster
-     (Außenwände links/rechts, Mittelwand) voll, weil die Zähne die Trennwände tragen. Oder sollen auch
-     diese ein Gitter bekommen?
-4. **[Vorschlag] Maße der Trennwände und des Rasters** (alles Parameter, ADR 0005):
-   - Rasterabstand 4 mm, Zahntiefe 1,5 mm, Zähne als senkrechte Rippen (druckbar ohne Stütze)
-   - Trennwand 2 mm dick, so hoch wie die Schachtwände (40 mm), Spiel 0,3 mm im Raster
-   - Aufteilung: links Türkarten, rechts Schatzkarten, je Schacht 4 Fächer (Grundspiel + 3 Erw.)
-     → 3 Trennwände je Schacht, 6 Stück + 2 Ersatz
+1. **Platz in der Breite:** Mit den zuerst vorgeschlagenen Maßen (Wände 2 mm, Zähne 1,5 mm, 1 mm
+   Spiel) braucht der Einsatz 188 mm, die Box hat 184 mm. Mit den Werten oben (Rasterwände 1,2 mm,
+   Zähne 1,0 mm, 0,5 mm Spiel) sind es 182,6 mm, also 0,7 mm Luft je Seite. Das geht, ist aber knapp:
+   Ist eine Karte nur 0,5 mm breiter als 87 mm, klemmt sie. → Kartenbreite an mehreren Karten genau
+   nachmessen (Messschieber) und die knappen Werte bestätigen?
 
 Beantwortet: Innenmaße 184 × 131 × 64 mm · Karten 56 × 87 mm · hochkant auf der langen Kante,
-Wände ≥ 2/3 (ADR 0004) · Drucker egal, wird später gesucht (ADR 0004) · OpenSCAD (ADR 0005) ·
-Trennwände je Spiel und Erweiterung · keine Griffmulden, nur Karten in der Box · Boden und Wände als
-Gitter (alle Diktat 2026-12-23) · Kartenmenge: nicht mehr nötig, die verschiebbaren Trennwände
-gleichen sie aus (Kapazität ca. 830 Karten).
+Wände ≥ 2/3 (ADR 0004) · Drucker egal (ADR 0004) · OpenSCAD (ADR 0005) · Trennwände im Raster, links
+Tür / rechts Schatz, je 4 Fächer, 6 + 2 Trennwände, 1 oder 2 Zacken als Parameter, Wabengitter in
+Boden und Stirnwänden, Rasterwände voll, keine Griffmulden (ADR 0007) · Kartenmenge: nicht nötig.
 
 ## Umsetzung
 
