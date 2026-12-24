@@ -18,3 +18,4 @@ Format: `NNNN-kurzer-titel.md` mit Status, Context, Decision, Consequences.
 | [0007](0007-loose-dividers-in-tooth-rack-lattice.md) | Lose Trennwände im Zahnraster, Gitter in Boden und Stirnwänden, keine Griffmulden | Accepted; Punkt „1 oder 2 Zacken“ ersetzt durch 0009 |
 | [0008](0008-cards-angled-15-degrees.md) | Karten in der Draufsicht 15° schräg | Accepted |
 | [0009](0009-divider-one-tooth-min-thickness.md) | Trennwand greift in einen Zahn, Dicke ≥ 0,8 × Rasterabstand (3,2 mm) | Accepted |
+| [0010](0010-split-model-shared-params.md) | Modell aufgeteilt: insert.scad + divider.scad, gemeinsame params.scad | Accepted |

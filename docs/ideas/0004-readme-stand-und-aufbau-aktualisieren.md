@@ -4,7 +4,7 @@ Status: Agent Ready · Value: 4 · Stand: 2026-12-23
 Quelle: Runner, 2026-12-23, bei Idee 0001
 Berührt: README.md
 Konflikte: –
-Hängt ab von: Idee 0001
+Hängt ab von: Idee 0001, Idee 0007 (damit „Aufbau“ die neuen src-Dateien kennt)
 
 ## Idee
 

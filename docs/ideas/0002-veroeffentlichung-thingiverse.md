@@ -18,6 +18,10 @@ Wenn der Einsatz fertig ist, wird er als Open Source veröffentlicht und auf Thi
 - **[Vorschlag]** Name und Beschreibung nennen „Munchkin“ nur als Bezeichnung des Spiels, ohne Logo oder
   Kartenmotive aus dem Spiel (Markenrecht von Steve Jackson Games / Pegasus).
 
+- Hinweis (ADR 0010): Das Modell ist auf `params.scad` + `insert.scad` + `divider.scad` aufgeteilt. Der
+  Thingiverse-Customizer braucht vermutlich je Teil eine eigenständige Datei → vor der Veröffentlichung
+  per Skript zusammenfügen (prüfen, was Thingiverse heute verlangt).
+
 ## Akzeptanzkriterien
 
 (fehlt — vor „Agent Ready“ eintragen)

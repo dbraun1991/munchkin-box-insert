@@ -4,7 +4,7 @@ Status: Agent Ready · Value: 6 · Stand: 2026-12-23
 Quelle: Runner, 2026-12-23, bei Idee 0001
 Berührt: tests/check.sh (evtl. eine Hilfsdatei unter tests/)
 Konflikte: –
-Hängt ab von: Idee 0001, Idee 0006 (Trennwand 3,2 mm, ein Zahn)
+Hängt ab von: Idee 0001, Idee 0006 (Trennwand 3,2 mm, ein Zahn), Idee 0007 (Modell aufgeteilt)
 
 ## Idee
 
@@ -24,7 +24,7 @@ Hängt ab von: Idee 0001, Idee 0006 (Trennwand 3,2 mm, ein Zahn)
   (sie sitzt also im Raster fest).
 - **Karten-Probe:** eine Karte 87 × 0,3 × 56 mm im Winkel `card_angle` zwischen den Zahnspitzen
   überschneidet den Einsatz nicht.
-- Hilfsdatei(en) unter `tests/`, die `src/munchkin-box-insert.scad` per `use`/`include` nutzen, keine
+- Hilfsdatei(en) unter `tests/`, die `src/params.scad`, `src/common.scad`, `src/insert.scad`/`src/divider.scad` per `use`/`include` nutzen (Idee 0007), keine
   Kopie des Modells. Nur OpenSCAD 2021.01 und Python-Standardbibliothek.
 - Der ganze Selbsttest läuft in höchstens 2 Minuten und ist grün; ein absichtlich falscher Wert
   (z. B. `divider_clearance` = 0 mit Kollision) macht ihn rot (einmal von Hand geprüft, in
