@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0007](0007-modell-aufteilen-params.md) | Modell aufteilen: Einsatz und Trennwand einzeln, gemeinsame params.scad | 7 | ADR 0010; nach 0006 |
 | [0005](0005-selbsttest-passprobe-trennwand.md) | Selbsttest: Passprobe Trennwand im Raster | 6 | nach 0006, 0007 |
 | [0004](0004-readme-stand-und-aufbau-aktualisieren.md) | README „Stand“ und „Aufbau“ nach dem Modell aktualisieren | 4 | nach 0007 |
 
@@ -94,6 +93,7 @@ flowchart TD
 | [0001](0001-kartenhalter-fuer-die-box.md) | Kartenhalter für die Aufbewahrungsbox | 9 | 2026-12-23 · Modell, 3 STL, Selbsttest `tests/check.sh` (grün; in AGENTS.md eintragen), README „Drucken“ |
 | [0003](0003-lizenz-cc-by-4.md) | Lizenz auf CC BY 4.0 umstellen | 5 | 2026-12-23 · LICENSE = CC BY 4.0, README-Abschnitt Lizenz |
 | [0006](0006-trennwand-ein-zahn-3-2-mm.md) | Trennwand 3,2 mm, ein Zahn; parallel + Fischgrät entfernen | 8 | 2026-12-23 · Dicke 3,2 + 2 asserts, 2-Zacken/Fischgrät raus, `stl/divider.stl`, Selbsttest grün |
+| [0007](0007-modell-aufteilen-params.md) | Modell aufteilen: Einsatz und Trennwand einzeln, gemeinsame params.scad | 7 | 2026-12-23 · `src/params.scad`, `common.scad`, `insert.scad`, `divider.scad`; alte Datei weg, STL byte-gleich, Selbsttest grün |
 
 ## Verworfen
 

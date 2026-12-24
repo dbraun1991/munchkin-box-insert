@@ -19,7 +19,8 @@ AGENTS.md            — this file
 CLAUDE.md            — imports this file, so every Claude Code session here reads it
 docs/ideas/          — German idea backlog: NNNN-kebab.md, README.md = backlog + template,
                        RUNNER.md = runner protocol (same in every project)
-src/                 — the OpenSCAD model (munchkin-box-insert.scad), single source of truth
+src/                 — the OpenSCAD model (ADR 0010): params.scad (all dimensions), common.scad
+                       (shared rack geometry), insert.scad, divider.scad (one part each)
 stl/                 — generated print files; regenerate from src/, never edit by hand
 tests/               — self-test: check.sh (render + asserts), stl_bbox.py (bounding boxes)
 docs/sketches/       — throwaway concept sketches (not the project model)

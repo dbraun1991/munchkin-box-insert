@@ -4,15 +4,16 @@
 # Usage: tests/check.sh   (from anywhere; needs openscad and python3)
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
-model="$here/../src/munchkin-box-insert.scad"
+src="$here/../src"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 fail=0
 
-# render NAME [openscad -D options...]; output STL in $tmp/NAME.stl, log in $tmp/NAME.log
+# render NAME [openscad -D options...]; renders src/NAME.scad (ADR 0010: one file per part),
+# output STL in $tmp/NAME.stl, log in $tmp/NAME.log
 render() {
     local name="$1"; shift
-    if ! openscad -o "$tmp/$name.stl" "$@" "$model" >"$tmp/$name.log" 2>&1; then
+    if ! openscad -o "$tmp/$name.stl" "$@" "$src/$name.scad" >"$tmp/$name.log" 2>&1; then
         echo "FAIL $name: openscad exit code ≠ 0"; sed 's/^/    /' "$tmp/$name.log"; fail=1; return 1
     fi
     if grep -qE "ERROR|WARNING|Assertion" "$tmp/$name.log"; then
@@ -29,8 +30,8 @@ dim() { grep -o "DIM .*" "$tmp/$1.log" | grep -oE "$2=[0-9.e+-]+" | head -1 | cu
 
 # 1. default parameters: the two printed parts (ADR 0009: one divider, one tooth;
 #    ADR 0011: one form only, angled, no parallel or herringbone cases)
-render insert  -D 'part="insert"'
-render divider -D 'part="divider"'
+render insert
+render divider
 
 # 2. bounding boxes: insert fits the box (inside 184 x 131 x 64, 0.5 mm per side),
 #    the divider fits into a slot

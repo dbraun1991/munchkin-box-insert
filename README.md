@@ -13,8 +13,8 @@ Noch kein Modell. Maße, Kartenmengen und das CAD-Werkzeug sind offen, siehe
 
 ![Einsatz, aus dem Modell gerendert](docs/images/insert.png)
 
-Druckfertige Dateien in [stl/](stl/), erzeugt aus dem Modell
-[src/munchkin-box-insert.scad](src/munchkin-box-insert.scad) mit Standardwerten:
+Druckfertige Dateien in [stl/](stl/), erzeugt mit Standardwerten aus
+[src/insert.scad](src/insert.scad) (Einsatz) und [src/divider.scad](src/divider.scad) (Trennwand):
 
 | Datei | Teil | Anzahl |
 |---|---|---|
@@ -25,16 +25,17 @@ Druckfertige Dateien in [stl/](stl/), erzeugt aus dem Modell
   also 3 Trennwände pro Schacht: **6 Trennwände plus 2 Ersatz**.
 - Die Trennwand liegt mit der glatten Seite auf dem Druckbett, ohne Stützmaterial. Eingesetzt wird sie
   schräg, im Winkel der Karten (15°), von oben ins Zahnraster.
-- Alle Maße (Box, Karten, Wände, Raster, Gitter, Spiel) sind Parameter oben in der `.scad`-Datei und
-  lassen sich im OpenSCAD-Customizer ändern.
+- Alle Maße (Box, Karten, Wände, Raster, Gitter, Spiel) stehen an einer Stelle, in
+  [src/params.scad](src/params.scad); dort werden sie geändert und gelten dann für Einsatz und
+  Trennwand gleichermaßen. Gemeinsame Geometrie (Zahnraster) liegt in `src/common.scad`.
 
 STL-Dateien neu erzeugen (OpenSCAD 2021.01 oder neuer):
 
 ```sh
-openscad -o stl/insert.stl  -D 'part="insert"'  src/munchkin-box-insert.scad
-openscad -o stl/divider.stl -D 'part="divider"' src/munchkin-box-insert.scad
+openscad -o stl/insert.stl  src/insert.scad
+openscad -o stl/divider.stl src/divider.scad
 openscad -o docs/images/insert.png --imgsize=1600,1200 --viewall --autocenter \
-         --camera=0,0,0,55,0,25,0 -D 'part="insert"' src/munchkin-box-insert.scad
+         --camera=0,0,0,55,0,25,0 src/insert.scad
 ```
 
 Selbsttest (rendert alle Teile, prüft Maße und Fehlermeldungen, endet mit „Selbsttest grün“):
