@@ -67,7 +67,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0006](0006-trennwand-ein-zahn-3-2-mm.md) | Trennwand 3,2 mm, nur noch ein Zahn | 8 | ADR 0009 |
+| [0006](0006-trennwand-ein-zahn-3-2-mm.md) | Trennwand 3,2 mm, ein Zahn; parallel + Fischgrät entfernen | 8 | ADR 0009, 0011 |
 | [0007](0007-modell-aufteilen-params.md) | Modell aufteilen: Einsatz und Trennwand einzeln, gemeinsame params.scad | 7 | ADR 0010; nach 0006 |
 | [0005](0005-selbsttest-passprobe-trennwand.md) | Selbsttest: Passprobe Trennwand im Raster | 6 | nach 0006, 0007 |
 | [0004](0004-readme-stand-und-aufbau-aktualisieren.md) | README „Stand“ und „Aufbau“ nach dem Modell aktualisieren | 4 | nach 0007 |

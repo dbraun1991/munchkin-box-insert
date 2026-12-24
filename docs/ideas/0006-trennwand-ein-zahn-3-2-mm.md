@@ -1,15 +1,17 @@
-# 0006: Trennwand 3,2 mm, nur noch ein Zahn
+# 0006: Trennwand 3,2 mm, nur noch ein Zahn; Varianten entfernen
 
 Status: Agent Ready · Value: 8 · Stand: 2026-12-23
-Quelle: Diktat 2026-12-23, ADR 0009
+Quelle: Diktat 2026-12-23, ADR 0009, ADR 0011
 Berührt: src/munchkin-box-insert.scad, stl/divider-1-tooth.stl, stl/divider-2-teeth.stl (löschen), stl/divider.stl (neu), tests/check.sh, tests/stl_bbox.py, README.md (nur Abschnitt „Drucken“)
-Konflikte: ADR 0007 (1 oder 2 Zacken offen) — gelöst: ADR 0009 ersetzt diesen Punkt
+Konflikte: ADR 0007 (1 oder 2 Zacken offen) — gelöst: ADR 0009 ersetzt diesen Punkt · ADR 0008 (parallel, Fischgrät als Parameter) — gelöst: ADR 0011 ersetzt diese Punkte
 Hängt ab von: –
 
 ## Idee
 
 Die Dicke der Trennwand hilft beim Greifen eines Kartenstapels: mindestens 80 % des Rasterabstands,
 also 3,2 mm. Die Variante mit zwei Zacken wird verworfen ([ADR 0009](../adrs/0009-divider-one-tooth-min-thickness.md)).
+Es gibt nur noch eine Form: schräg, gleiche Richtung; parallele Variante und Fischgrät fliegen raus
+([ADR 0011](../adrs/0011-single-angled-variant.md)).
 
 ## Akzeptanzkriterien
 
@@ -21,8 +23,11 @@ also 3,2 mm. Die Variante mit zwei Zacken wird verworfen ([ADR 0009](../adrs/000
   Modell entfernt; die Trennwand greift immer in einen Zahn.
 - STL: `stl/divider.stl` (neu, Standardwerte); `stl/divider-1-tooth.stl` und `stl/divider-2-teeth.stl`
   gelöscht. `stl/insert.stl` neu erzeugt, falls sich etwas am Einsatz ändert.
-- `tests/check.sh` und `tests/stl_bbox.py`: rendern und prüfen die eine Trennwand (auch parallel
-  schlank, `card_angle` = 0), keine 2-Zacken-Fälle mehr. Selbsttest grün.
+- `herringbone` und der gespiegelte Schacht sind aus dem Modell entfernt; beide Schächte gleich
+  ausgerichtet. Kommentare, die `card_angle` = 0 als parallele Variante beschreiben, sind entfernt;
+  Kommentar `ADR 0011: …` an der Stelle.
+- `tests/check.sh` und `tests/stl_bbox.py`: rendern und prüfen nur noch Einsatz und die eine Trennwand
+  mit Standardwerten; keine 2-Zacken-, Parallel- oder Fischgrät-Fälle mehr. Selbsttest grün.
 - README, nur Abschnitt „Drucken“: eine Trennwand-Datei, 6 + 2 Ersatz, Befehle angepasst; kein Hinweis
   mehr auf die Wahl nach Probedruck.
 

@@ -1,6 +1,6 @@
 # ADR 0008: Cards stand at 15° in plan view
 
-Status: Accepted · Date: 2026-12-23
+Status: Accepted; points "0° = parallel" and "herringbone parameter" superseded by ADR 0011 · Date: 2026-12-23
 
 ## Context
 Two slots of 87 mm cards, three tooth-rack walls (ADR 0007) and clearances need 188 mm with robust

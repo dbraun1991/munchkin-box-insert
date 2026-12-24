@@ -17,9 +17,8 @@ Hängt ab von: Idee 0001, Idee 0006 (Trennwand 3,2 mm, ein Zahn), Idee 0007 (Mod
 ## Akzeptanzkriterien
 
 - `tests/check.sh` enthält eine **Passprobe**: Trennwand (nach Idee 0006: 3,2 mm, ein Zahn) im Einsatz
-  an mindestens drei Rasterpositionen je Schacht (vorn, Mitte, hinten), für
-  `herringbone` = false und true sowie `card_angle` = 0 mit schlanken Werten (Wände 1,2 / Zähne 1,0 /
-  Spiel 0,5). Schnittmenge Einsatz ∩ Trennwand ist jeweils **leer**.
+  an mindestens drei Rasterpositionen je Schacht (vorn, Mitte, hinten), mit Standardwerten
+  (nur eine Variante, ADR 0011). Schnittmenge Einsatz ∩ Trennwand ist jeweils **leer**.
 - **Gegenprobe:** dieselbe Trennwand um 1 mm entlang der Wand versetzt → Schnittmenge **nicht leer**
   (sie sitzt also im Raster fest).
 - **Karten-Probe:** eine Karte 87 × 0,3 × 56 mm im Winkel `card_angle` zwischen den Zahnspitzen

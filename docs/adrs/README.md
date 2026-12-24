@@ -16,6 +16,7 @@ Format: `NNNN-kurzer-titel.md` mit Status, Context, Decision, Consequences.
 | [0005](0005-openscad-parametric-model.md) | Parametrisches Modell in OpenSCAD | Accepted |
 | [0006](0006-license-cc-by-4.md) | Lizenz CC BY 4.0, Beschreibung englisch und deutsch | Accepted |
 | [0007](0007-loose-dividers-in-tooth-rack-lattice.md) | Lose Trennwände im Zahnraster, Gitter in Boden und Stirnwänden, keine Griffmulden | Accepted; Punkt „1 oder 2 Zacken“ ersetzt durch 0009 |
-| [0008](0008-cards-angled-15-degrees.md) | Karten in der Draufsicht 15° schräg | Accepted |
+| [0008](0008-cards-angled-15-degrees.md) | Karten in der Draufsicht 15° schräg | Accepted; Parallel-/Fischgrät-Punkte ersetzt durch 0011 |
 | [0009](0009-divider-one-tooth-min-thickness.md) | Trennwand greift in einen Zahn, Dicke ≥ 0,8 × Rasterabstand (3,2 mm) | Accepted |
 | [0010](0010-split-model-shared-params.md) | Modell aufgeteilt: insert.scad + divider.scad, gemeinsame params.scad | Accepted |
+| [0011](0011-single-angled-variant.md) | Nur eine Variante: schräg, gleiche Richtung; parallel und Fischgrät entfernt | Accepted |

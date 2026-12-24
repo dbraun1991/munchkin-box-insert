@@ -22,6 +22,7 @@ Wenn der Einsatz fertig ist, wird er als Open Source veröffentlicht und auf Thi
   idee mit schräg weiterverfolgen. es soll nur ein modell am ende veröffentlicht werden. Die
   veröffentlichten dateien sind hinterher auch ggf. nicht änderbar (thingiverse)“). Folge: erst
   veröffentlichen, wenn ein Probedruck in der echten Box passt und vom Nutzer freigegeben ist.
+  Varianten (parallel, Fischgrät) sind entfernt ([ADR 0011](../adrs/0011-single-angled-variant.md)).
 - Hinweis (ADR 0010): Das Modell ist auf `params.scad` + `insert.scad` + `divider.scad` aufgeteilt. Der
   Thingiverse-Customizer braucht vermutlich je Teil eine eigenständige Datei → vor der Veröffentlichung
   per Skript zusammenfügen (prüfen, was Thingiverse heute verlangt).

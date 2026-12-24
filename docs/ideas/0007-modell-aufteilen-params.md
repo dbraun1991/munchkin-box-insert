@@ -23,8 +23,7 @@ Hängt ab von: Idee 0006
 - `part` und `src/munchkin-box-insert.scad` sind entfernt. ADR-Kommentare wandern mit.
 - Geometrie unverändert: `stl/insert.stl` und `stl/divider.stl` neu erzeugt aus den neuen Dateien,
   Bounding Boxes gleich wie vorher (±0,01 mm, in „Umsetzung“ notiert).
-- `tests/check.sh` rendert `insert.scad` und `divider.scad` (Standard und parallel schlank mit `-D`);
-  Selbsttest grün.
+- `tests/check.sh` rendert `insert.scad` und `divider.scad` mit Standardwerten; Selbsttest grün.
 - README, Abschnitt „Drucken“: Befehle auf die neuen Dateien; Hinweis, dass Maße in `src/params.scad`
   geändert werden. AGENTS.md: Zeile `src/` unter „Structure“ nennt die vier Dateien.
 
