@@ -19,6 +19,9 @@ AGENTS.md            — this file
 CLAUDE.md            — imports this file, so every Claude Code session here reads it
 docs/ideas/          — German idea backlog: NNNN-kebab.md, README.md = backlog + template,
                        RUNNER.md = runner protocol (same in every project)
+src/                 — the OpenSCAD model (munchkin-box-insert.scad), single source of truth
+stl/                 — generated print files; regenerate from src/, never edit by hand
+tests/               — self-test: check.sh (render + asserts), stl_bbox.py (bounding boxes)
 docs/sketches/       — throwaway concept sketches (not the project model)
 docs/adrs/           — decision records, English (immutable once accepted)
 .claude/commands/runner.md — the /runner command
@@ -65,7 +68,7 @@ Read by `docs/ideas/RUNNER.md`. Keep them current.
 | ADR folder | `docs/adrs/` |
 | Backlog ADRs | runner: [ADR 0001](docs/adrs/0001-idea-backlog-with-runner-agent.md), director: [ADR 0002](docs/adrs/0002-main-session-directs-the-backlog.md), parallel waves + lock: [ADR 0003](docs/adrs/0003-runner-parallel-waves-and-lock.md) |
 | Safety net | git → runner commits each finished idea (`Idee NNNN: …`), never pushes |
-| Self-test | none yet — idea 0001 creates the OpenSCAD self-test; the main session enters it here afterwards |
+| Self-test | `tests/check.sh` — renders all parts headless (OpenSCAD 2021.01), checks asserts and STL bounding boxes; must print "Selbsttest grün" (about 15 s) |
 
 Files: `.claude/commands/runner.md` (`/runner`), `.claude/statusline.py` + `.claude/settings.json`
 (status line, writes `.runner/limits.json`), `.runner/` (usage + per-idea backup),

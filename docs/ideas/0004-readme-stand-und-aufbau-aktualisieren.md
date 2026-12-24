@@ -1,6 +1,6 @@
 # 0004: README „Stand“ und „Aufbau“ nach dem Modell aktualisieren
 
-Status: Rohidee · Value: – · Stand: 2026-12-23
+Status: Agent Ready · Value: 4 · Stand: 2026-12-23
 Quelle: Runner, 2026-12-23, bei Idee 0001
 Berührt: README.md
 Konflikte: –
@@ -15,7 +15,11 @@ Hängt ab von: Idee 0001
 
 ## Akzeptanzkriterien
 
-(fehlt — vor „Agent Ready“ eintragen)
+- „Stand“: Modell, STLs und Selbsttest sind fertig; noch nicht gedruckt. Offen nach dem Probedruck:
+  1 oder 2 Zacken (`teeth_engaged`). Link auf `docs/images/insert.png`.
+- „Aufbau“ nennt `src/`, `stl/`, `tests/`, `docs/sketches/` (Wegwerf-Skizzen, nicht das Modell),
+  `docs/images/`, `docs/adrs/`, `docs/ideas/`, jeweils mit einer kurzen Zeile.
+- Sonst nichts am README ändern; Selbsttest grün.
 
 ## Offene Fragen
 
