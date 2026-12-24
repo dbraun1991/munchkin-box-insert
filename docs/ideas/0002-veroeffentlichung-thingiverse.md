@@ -18,6 +18,7 @@ Wenn der Einsatz fertig ist, wird er als Open Source veröffentlicht und auf Thi
 - **[Vorschlag]** Name und Beschreibung nennen „Munchkin“ nur als Bezeichnung des Spiels, ohne Logo oder
   Kartenmotive aus dem Spiel (Markenrecht von Steve Jackson Games / Pegasus).
 
+- Ziel ist das Profil des Nutzers: <https://www.thingiverse.com/dbraun1991/designs>.
 - **Nur ein Modell wird veröffentlicht**, die schräge Variante (Diktat 2026-12-23: „ich möchte gerne die
   idee mit schräg weiterverfolgen. es soll nur ein modell am ende veröffentlicht werden. Die
   veröffentlichten dateien sind hinterher auch ggf. nicht änderbar (thingiverse)“). Folge: erst
