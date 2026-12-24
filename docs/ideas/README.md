@@ -82,7 +82,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0001](0001-kartenhalter-fuer-die-box.md) | Kartenhalter für die Aufbewahrungsbox | – | Kriterien-Entwurf steht; Breite: knapp parallel oder Karten schräg (15°)? |
 | [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung als Open Source auf Thingiverse | – | hängt ab von 0001, 0003 |
 
 ## Umgesetzt

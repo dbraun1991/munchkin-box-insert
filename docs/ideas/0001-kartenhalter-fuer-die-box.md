@@ -1,10 +1,10 @@
 # 0001: Kartenhalter für die Aufbewahrungsbox
 
-Status: Rohidee · Value: – · Stand: 2026-12-23
+Status: Agent Ready · Value: 9 · Stand: 2026-12-23
 Quelle: Diktat 2026-12-23, Foto docs/images/box-view.jpeg, Skizze docs/images/draufsicht.jpeg
-Berührt: README.md; neu: src/munchkin-box-insert.scad, stl/*.stl, tests/check.sh, tests/stl_bbox.py
+Berührt: README.md; neu: src/munchkin-box-insert.scad, stl/*.stl, tests/check.sh, tests/stl_bbox.py, docs/images/insert.png
 Konflikte: –
-Entscheidungen: ADR 0004 (Karten hochkant auf der langen Kante, Wände ≥ 2/3 Kartenhöhe), ADR 0005 (OpenSCAD), ADR 0007 (Trennwände im Raster, Gitter)
+Entscheidungen: ADR 0004 (Karten hochkant auf der langen Kante, Wände ≥ 2/3 Kartenhöhe), ADR 0005 (OpenSCAD), ADR 0007 (Trennwände im Raster, Gitter), ADR 0008 (Karten 15° schräg)
 Hängt ab von: –
 
 ## Idee
@@ -45,79 +45,73 @@ Hängt ab von: –
 - **Keine Griffmulden:** „Karten sind in der box“ (Diktat 2026-12-23) — die Karten werden zum Spielen
   herausgenommen, nicht aus dem Einsatz gezogen. Deutung: außer Karten kommt nichts hinein.
 - **Offen beim Nutzer:** ob eine Trennwand in einen oder in zwei Zacken des Rasters greift.
+- **Karten 15° schräg** in der Draufsicht ([ADR 0008](../adrs/0008-cards-angled-15-degrees.md)), damit die
+  Breite reicht. Skizze (Hauptsitzung, nur zur Einschätzung): [Quelle](../sketches/0001-konzeptskizze-schraeg.scad) ·
+  Fischgrät [oben](../images/skizze-schraeg-oben-fischgraet.png) / [schräg](../images/skizze-schraeg-iso-fischgraet.png) ·
+  gleiche Richtung [oben](../images/skizze-schraeg-oben-gleich.png) / [schräg](../images/skizze-schraeg-iso-gleich.png).
+  Gleiche Richtung oder Fischgrät folgt aus der Verbindung Trennwand–Raster (Nutzer: Entscheidung
+  „nicht nötig“), also Parameter.
 
 - **[Vorschlag]** Getrennte Fächer für Tür- und Schatzkarten, dazu Platz für Erweiterungen.
 - **[Vorschlag]** Druckfertige STL plus editierbares Quellmodell im Repo (so steht es in der Repo-Beschreibung).
 
 ## Akzeptanzkriterien
 
-Entwurf, Standardwerte stehen unter Vorbehalt von Frage 1.
-
-**Modell** `src/munchkin-box-insert.scad` (ADR 0005, 0007)
+**Modell** `src/munchkin-box-insert.scad` (ADR 0005, 0007, 0008)
 - Alle Maße sind Parameter oben in der Datei, mit Customizer-Kommentaren, Standardwerte:
   - Box innen 184 × 131 × 64 mm, Abstand Einsatz–Box je Seite mind. 0,5 mm
-  - Karte 87 mm lang × 56 mm hoch, Spiel Karte–Zahnspitzen 0,5 mm (gesamt)
+  - Karte 87 mm lang × 56 mm hoch, `card_angle` = 15° (Draufsicht, 0° = parallel zur Wand)
+  - Spiel Karte–Zahnspitzen 1 mm (gesamt, quer gemessen nach Drehung)
   - Boden 2 mm, Wandhöhe über Boden 40 mm
-  - Rasterwände (Außenwand links, Mittelwand, Außenwand rechts) 1,2 mm voll, Zahnrippen 1,0 mm tief,
-    Rasterabstand 4 mm, senkrecht über die ganze Schachttiefe
+  - Rasterwände (Außenwand links, Mittelwand, Außenwand rechts) 2 mm voll, Zahnrippen 1,5 mm tief,
+    Rasterabstand 4 mm (entlang der Wand), senkrecht über die ganze Schachttiefe, Zahnform passend
+    zum Winkel
   - Stirnwände (vorn, hinten) 2 mm
   - Gitter: Waben, Öffnung 10 mm, Stege 2 mm, voller Rand 4 mm
   - Trennwand 2 mm dick, Spiel im Raster 0,3 mm, `teeth_engaged` = 1 oder 2
+  - `herringbone` = true/false (rechter Schacht gespiegelt oder gleiche Richtung); Standard: die
+    Variante, die die gewählte Verbindung Trennwand–Raster braucht; Wahl in „Umsetzung“ begründen
   - `part` = `insert` | `divider` (Customizer-Auswahl)
 - Einsatz: zwei Schächte (links Tür, rechts Schatz), Zahnraster an beiden Außenwänden innen und an
-  beiden Seiten der Mittelwand; Rasterwände voll; Boden, Stirnwände als Wabengitter mit vollem Rand;
-  keine Griffmulden.
-- Trennwand: flacher Streifen, so hoch wie die Wände, Enden spitz passend zum Zahnprofil, greifen je
-  nach `teeth_engaged` in einen oder zwei Zähne; ohne Stützmaterial liegend druckbar.
+  beiden Seiten der Mittelwand; Rasterwände voll; Boden und Stirnwände als Wabengitter mit vollem
+  Rand; keine Griffmulden.
+- Trennwand: flacher Streifen, so hoch wie die Wände, Enden passend zum schrägen Zahnprofil, greifen
+  je nach `teeth_engaged` in einen oder zwei Zähne; steht im Raster im Winkel `card_angle`; ohne
+  Stützmaterial liegend druckbar. Mit `card_angle` = 0 entsteht die parallele Variante.
 - `assert()` im Modell, das bei falschen Parametern abbricht:
   - Einsatz außen ≤ Box innen − 2 × 0,5 mm in Länge und Breite; Höhe ≤ 64 mm
   - Boden + Kartenhöhe ≤ 64 mm (Deckel geht zu)
   - Wandhöhe ≥ 2/3 × Kartenhöhe (ADR 0004)
-  - Abstand zwischen gegenüberliegenden Zahnspitzen ≥ Kartenlänge + Spiel
+  - Abstand gegenüberliegender Zahnspitzen ≥ 87 × cos(`card_angle`) + Spiel
 - Nur Funktionen, die OpenSCAD 2021.01 kann. Kommentare `ADR NNNN: …` an den Stellen, die eine
-  Entscheidung umsetzen.
+  Entscheidung umsetzen. Preview muss in vertretbarer Zeit laufen (Wabengitter z. B. mit `render()`).
 
 **Druckdateien** `stl/` — erzeugt mit der OpenSCAD-Kommandozeile, nicht von Hand
-- `insert.stl` (Boden unten), `divider-1-tooth.stl`, `divider-2-teeth.stl` (liegend).
+- `insert.stl` (Boden unten), `divider-1-tooth.stl`, `divider-2-teeth.stl` (liegend), alle mit
+  Standardwerten.
 
 **Selbsttest** `tests/check.sh`
 - Rendert alle drei Teile headless in ein temporäres Verzeichnis; Exit ≠ 0 bei ERROR, WARNING oder
-  fehlgeschlagenem `assert`.
+  fehlgeschlagenem `assert`. Prüft zusätzlich, dass `card_angle` = 0 mit schlanken Werten
+  (Wände 1,2 / Zähne 1,0 / Spiel 0,5) ebenfalls rendert.
 - `tests/stl_bbox.py` (nur Python-Standardbibliothek, ASCII- und Binär-STL) prüft die Bounding Box:
   Einsatz ≤ 183 × 130 × 64 mm; jede Trennwand passt in einen Schacht.
 - Läuft grün durch.
 
 **README.md** — Abschnitt `## Drucken` (deutsch): welche Dateien, wie viele Trennwände
-(6 + 2 Ersatz, Variante nach Probedruck), wie man die STLs neu erzeugt und den Selbsttest startet.
+(6 + 2 Ersatz, Variante 1 oder 2 Zacken nach Probedruck), wie man die STLs neu erzeugt und den
+Selbsttest startet. Ein Renderbild des Einsatzes (`docs/images/insert.png`, aus dem Modell erzeugt).
 
 ## Offene Fragen
 
-1. **Platz in der Breite:** Mit den zuerst vorgeschlagenen Maßen (Wände 2 mm, Zähne 1,5 mm, 1 mm
-   Spiel) braucht der Einsatz 188 mm, die Box hat 184 mm. Zwei Wege:
-   - **A, knapp parallel:** Rasterwände 1,2 mm, Zähne 1,0 mm, 0,5 mm Spiel → 182,6 mm. Klemmt, wenn
-     eine Karte 0,5 mm breiter ist als 87 mm.
-   - **B, Karten schräg** (Nutzer, 2026-12-23: „die karten nicht parallel zur wand, sondern leicht
-     versetzt, sodass die breite nicht ins gewicht Fällt. Die Zinken der Trennwände müssten dann
-     allerdings angepasst werden.“): Karten und Trennwände in der Draufsicht um einen Winkel gedreht,
-     die Karte braucht quer nur 87 × cos(Winkel). Rechnung Hauptsitzung mit den bequemen Maßen
-     (2 mm / 1,5 mm / 1 mm):
-
-     | Winkel | Karte quer | Einsatz breit | nutzbare Tiefe je Schacht | Kapazität ca. |
-     |---|---|---|---|---|
-     | 0° | 87,0 | 188,0 ❌ | 125 mm | 830 Karten |
-     | 10° | 85,7 | 185,5 ❌ | 108 mm | 720 Karten |
-     | 12° | 85,2 | 184,3 ❌ | 104 mm | 695 Karten |
-     | 15° | 84,1 | 182,2 ✓ | 98 mm | 655 Karten |
-
-     Vorn und hinten bleibt je Schacht ein Dreieck frei (Tiefe 87 × tan(Winkel)). Zähne und Enden der
-     Trennwände werden schräg bzw. unsymmetrisch.
-   - [Vorschlag] Winkel als Parameter `card_angle` (0° = Variante A), Standard 15°.
-   - Laufen beide Schächte in dieselbe Richtung schräg oder gespiegelt (Fischgrät)?
+Keine. Bewusst offen und als Parameter gelöst: 1 oder 2 Zacken (`teeth_engaged`, Probedruck),
+gleiche Richtung oder Fischgrät (`herringbone`, folgt aus der Verbindung).
 
 Beantwortet: Innenmaße 184 × 131 × 64 mm · Karten 56 × 87 mm · hochkant auf der langen Kante,
 Wände ≥ 2/3 (ADR 0004) · Drucker egal (ADR 0004) · OpenSCAD (ADR 0005) · Trennwände im Raster, links
-Tür / rechts Schatz, je 4 Fächer, 6 + 2 Trennwände, 1 oder 2 Zacken als Parameter, Wabengitter in
-Boden und Stirnwänden, Rasterwände voll, keine Griffmulden (ADR 0007) · Kartenmenge: nicht nötig.
+Tür / rechts Schatz, je 4 Fächer, 6 + 2 Trennwände, Wabengitter in Boden und Stirnwänden, Rasterwände
+voll, keine Griffmulden (ADR 0007) · Karten 15° schräg statt knapp parallel (ADR 0008) ·
+Kartenmenge: nicht nötig.
 
 ## Umsetzung
 
