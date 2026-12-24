@@ -93,10 +93,26 @@ Entwurf, Standardwerte stehen unter Vorbehalt von Frage 1.
 ## Offene Fragen
 
 1. **Platz in der Breite:** Mit den zuerst vorgeschlagenen Maßen (Wände 2 mm, Zähne 1,5 mm, 1 mm
-   Spiel) braucht der Einsatz 188 mm, die Box hat 184 mm. Mit den Werten oben (Rasterwände 1,2 mm,
-   Zähne 1,0 mm, 0,5 mm Spiel) sind es 182,6 mm, also 0,7 mm Luft je Seite. Das geht, ist aber knapp:
-   Ist eine Karte nur 0,5 mm breiter als 87 mm, klemmt sie. → Kartenbreite an mehreren Karten genau
-   nachmessen (Messschieber) und die knappen Werte bestätigen?
+   Spiel) braucht der Einsatz 188 mm, die Box hat 184 mm. Zwei Wege:
+   - **A, knapp parallel:** Rasterwände 1,2 mm, Zähne 1,0 mm, 0,5 mm Spiel → 182,6 mm. Klemmt, wenn
+     eine Karte 0,5 mm breiter ist als 87 mm.
+   - **B, Karten schräg** (Nutzer, 2026-12-23: „die karten nicht parallel zur wand, sondern leicht
+     versetzt, sodass die breite nicht ins gewicht Fällt. Die Zinken der Trennwände müssten dann
+     allerdings angepasst werden.“): Karten und Trennwände in der Draufsicht um einen Winkel gedreht,
+     die Karte braucht quer nur 87 × cos(Winkel). Rechnung Hauptsitzung mit den bequemen Maßen
+     (2 mm / 1,5 mm / 1 mm):
+
+     | Winkel | Karte quer | Einsatz breit | nutzbare Tiefe je Schacht | Kapazität ca. |
+     |---|---|---|---|---|
+     | 0° | 87,0 | 188,0 ❌ | 125 mm | 830 Karten |
+     | 10° | 85,7 | 185,5 ❌ | 108 mm | 720 Karten |
+     | 12° | 85,2 | 184,3 ❌ | 104 mm | 695 Karten |
+     | 15° | 84,1 | 182,2 ✓ | 98 mm | 655 Karten |
+
+     Vorn und hinten bleibt je Schacht ein Dreieck frei (Tiefe 87 × tan(Winkel)). Zähne und Enden der
+     Trennwände werden schräg bzw. unsymmetrisch.
+   - [Vorschlag] Winkel als Parameter `card_angle` (0° = Variante A), Standard 15°.
+   - Laufen beide Schächte in dieselbe Richtung schräg oder gespiegelt (Fischgrät)?
 
 Beantwortet: Innenmaße 184 × 131 × 64 mm · Karten 56 × 87 mm · hochkant auf der langen Kante,
 Wände ≥ 2/3 (ADR 0004) · Drucker egal (ADR 0004) · OpenSCAD (ADR 0005) · Trennwände im Raster, links
