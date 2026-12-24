@@ -1,7 +1,7 @@
 # 0001: Kartenhalter für die Aufbewahrungsbox
 
 Status: Rohidee · Value: – · Stand: 2026-12-23
-Quelle: Diktat 2026-12-23
+Quelle: Diktat 2026-12-23, Foto docs/images/box-view.jpeg
 Berührt: – (noch offen, je nach CAD-Werkzeug)
 Konflikte: –
 Hängt ab von: –
@@ -9,6 +9,11 @@ Hängt ab von: –
 ## Idee
 
 3D-gedruckter Kartenhalter, der in der Munchkin-Aufbewahrungsbox sitzt. „Weiteres folgt“ (Diktat).
+
+- Inhalt: **Grundspiel + 3 Erweiterungen** (Diktat 2026-12-23).
+- Box: die Box von „Munchkin 3+4“, Foto: [box-view.jpeg](../images/box-view.jpeg). Rechteckige Pappbox,
+  im Foto liegen zwei Kartenstapel flach und hochformatig nebeneinander an der hinteren Wand, der
+  Rest der Box ist leer.
 
 - **[Vorschlag]** Getrennte Fächer für Tür- und Schatzkarten, dazu Platz für Erweiterungen.
 - **[Vorschlag]** Druckfertige STL plus editierbares Quellmodell im Repo (so steht es in der Repo-Beschreibung).
@@ -19,8 +24,9 @@ Hängt ab von: –
 
 ## Offene Fragen
 
-1. Welche Box genau (Grundspiel, Big Box, eigene Box)? Innenmaße L × B × H in mm?
-2. Welche Karten sollen hinein: nur Grundspiel oder auch Erweiterungen? Wie viele Karten bzw. wie hoch ist ein Stapel, mit oder ohne Hüllen (Sleeves)?
+1. Innenmaße der Box L × B × H in mm (gemessen)?
+2. Kartenmaß (B × H in mm) und Stapelhöhe aller Tür- bzw. Schatzkarten (Grundspiel + 3 Erweiterungen) in mm? Mit oder ohne Hüllen?
+7. Ist die Anordnung im Foto die „grobe Idee“ (zwei Stapel hinten, flach)? Was kommt in den freien vorderen Teil? Sollen Grundspiel und Erweiterungen getrennt liegen?
 3. Sollen außer Karten noch andere Teile hinein (Würfel, Stufenzähler, Spielfiguren)?
 4. Liegen die Karten flach oder stehen sie hochkant? Sollen die Halter beim Spielen als Ablage auf dem Tisch dienen?
 5. CAD-Werkzeug: parametrisch per Code (z. B. OpenSCAD, CadQuery; der Runner kann es bauen und testen) oder von dir in einem GUI-Programm (Fusion, FreeCAD)?
