@@ -18,6 +18,7 @@ Hängt ab von: –
   - Länge 186 / **184 mm**
   - Breite 133 / **131 mm**
   - Höhe 65 / **64 mm**
+- Kartenmaß: **56 × 87 mm** (Diktat 2026-12-23).
 
 - **[Vorschlag]** Getrennte Fächer für Tür- und Schatzkarten, dazu Platz für Erweiterungen.
 - **[Vorschlag]** Druckfertige STL plus editierbares Quellmodell im Repo (so steht es in der Repo-Beschreibung).
@@ -29,7 +30,7 @@ Hängt ab von: –
 ## Offene Fragen
 
 1. ~~Innenmaße der Box~~ — beantwortet: 184 × 131 × 64 mm (siehe Idee).
-2. Kartenmaß (B × H in mm) und Stapelhöhe aller Tür- bzw. Schatzkarten (Grundspiel + 3 Erweiterungen) in mm? Mit oder ohne Hüllen?
+2. ~~Kartenmaß~~ — beantwortet: 56 × 87 mm. Offen: Stapelhöhe aller Tür- bzw. Schatzkarten (Grundspiel + 3 Erweiterungen) in mm? Mit oder ohne Hüllen?
 7. Ist die Anordnung im Foto die „grobe Idee“ (zwei Stapel hinten, flach)? Was kommt in den freien vorderen Teil? Sollen Grundspiel und Erweiterungen getrennt liegen?
 3. Sollen außer Karten noch andere Teile hinein (Würfel, Stufenzähler, Spielfiguren)?
 4. Liegen die Karten flach oder stehen sie hochkant? Sollen die Halter beim Spielen als Ablage auf dem Tisch dienen?
