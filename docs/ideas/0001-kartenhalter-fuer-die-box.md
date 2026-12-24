@@ -41,6 +41,10 @@ Hängt ab von: –
     die in das Raster greifen. Trennwände liegen damit parallel zu den Karten und lassen sich in
     Rasterschritten verschieben, je nach Kartenmenge.
   - Deutung durch die Hauptsitzung, vom Nutzer zu bestätigen (Frage 1).
+- **Boden und Wände als Gitterstruktur**, für weniger Material (Diktat 2026-12-23).
+- **Keine Griffmulden:** „Karten sind in der box“ (Diktat 2026-12-23) — die Karten werden zum Spielen
+  herausgenommen, nicht aus dem Einsatz gezogen. Deutung: außer Karten kommt nichts hinein.
+- **Offen beim Nutzer:** ob eine Trennwand in einen oder in zwei Zacken des Rasters greift.
 
 - **[Vorschlag]** Getrennte Fächer für Tür- und Schatzkarten, dazu Platz für Erweiterungen.
 - **[Vorschlag]** Druckfertige STL plus editierbares Quellmodell im Repo (so steht es in der Repo-Beschreibung).
@@ -53,19 +57,26 @@ Hängt ab von: –
 
 1. **Deutung der Skizze:** lose Trennwände mit spitzen Enden, die in ein senkrechtes Zickzack-Raster an
    Außenwänden und Mittelwand greifen, verschiebbar in Rasterschritten. Stimmt das?
-2. **[Vorschlag] Maße der Trennwände und des Rasters** (alles Parameter, ADR 0005):
+2. **Ein oder zwei Zacken:** vom Nutzer noch offen. [Vorschlag] Als Parameter bauen (`teeth_engaged`
+   = 1 oder 2), der Runner liefert beide Varianten als STL, entschieden wird nach einem Probedruck.
+3. **Gitter:**
+   - [Vorschlag] Wabenmuster (Sechsecke), Öffnung 10 mm, Stege 2 mm, umlaufender voller Rand 4 mm.
+     Waben statt Rechteckgitter, damit die Kartenkante auf dem Boden immer auf Stegen aufliegt und
+     nicht in eine Rille rutscht.
+   - Welche Flächen? [Vorschlag] Boden, Vorder- und Rückwand als Gitter; die Wände mit Zickzack-Raster
+     (Außenwände links/rechts, Mittelwand) voll, weil die Zähne die Trennwände tragen. Oder sollen auch
+     diese ein Gitter bekommen?
+4. **[Vorschlag] Maße der Trennwände und des Rasters** (alles Parameter, ADR 0005):
    - Rasterabstand 4 mm, Zahntiefe 1,5 mm, Zähne als senkrechte Rippen (druckbar ohne Stütze)
    - Trennwand 2 mm dick, so hoch wie die Schachtwände (40 mm), Spiel 0,3 mm im Raster
    - Aufteilung: links Türkarten, rechts Schatzkarten, je Schacht 4 Fächer (Grundspiel + 3 Erw.)
      → 3 Trennwände je Schacht, 6 Stück + 2 Ersatz
-   - Griffmulden: Parameter, Standard aus
-   Passt das, oder anders?
-3. **Weitere Teile:** Würfel, Stufenzähler, Figuren mit in die Box? (Sonst: nein.)
 
 Beantwortet: Innenmaße 184 × 131 × 64 mm · Karten 56 × 87 mm · hochkant auf der langen Kante,
 Wände ≥ 2/3 (ADR 0004) · Drucker egal, wird später gesucht (ADR 0004) · OpenSCAD (ADR 0005) ·
-Trennwände je Spiel und Erweiterung, Griffmulde nicht nötig (Diktat 2026-12-23) · Kartenmenge: nicht
-mehr nötig, die verschiebbaren Trennwände gleichen sie aus (Kapazität ca. 830 Karten).
+Trennwände je Spiel und Erweiterung · keine Griffmulden, nur Karten in der Box · Boden und Wände als
+Gitter (alle Diktat 2026-12-23) · Kartenmenge: nicht mehr nötig, die verschiebbaren Trennwände
+gleichen sie aus (Kapazität ca. 830 Karten).
 
 ## Umsetzung
 
