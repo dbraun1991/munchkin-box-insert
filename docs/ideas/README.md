@@ -83,7 +83,7 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0001](0001-kartenhalter-fuer-die-box.md) | Kartenhalter für die Aufbewahrungsbox | – | OpenSCAD (ADR 0005); Griffmulde, Fächer, Kartenmenge offen |
+| [0001](0001-kartenhalter-fuer-die-box.md) | Kartenhalter für die Aufbewahrungsbox | – | Skizze Trennwände mit Raster; Maße zu bestätigen |
 | [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung als Open Source auf Thingiverse | – | hängt ab von 0001, 0003 |
 
 ## Umgesetzt

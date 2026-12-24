@@ -1,7 +1,7 @@
 # 0001: Kartenhalter für die Aufbewahrungsbox
 
 Status: Rohidee · Value: – · Stand: 2026-12-23
-Quelle: Diktat 2026-12-23, Foto docs/images/box-view.jpeg
+Quelle: Diktat 2026-12-23, Foto docs/images/box-view.jpeg, Skizze docs/images/draufsicht.jpeg
 Berührt: – (neu: OpenSCAD-Modell, STL, Selbsttest; Pfade legen die Kriterien fest)
 Konflikte: –
 Entscheidungen: ADR 0004 (Karten hochkant auf der langen Kante, Wände ≥ 2/3 Kartenhöhe), ADR 0005 (OpenSCAD)
@@ -32,6 +32,15 @@ Hängt ab von: –
   [oben](../images/konzeptskizze-oben.png). Einsatz 182 × 129 × 42 mm, zwei Schächte 88 × 125 mm,
   Wände 2 mm, Wandhöhe 40 mm (≈ 71 % von 56 mm), Griffmulden vorn/hinten 29 mm breit bis 12 mm über
   Boden. Kapazität ca. 250 mm ≈ 830 Karten à 0,3 mm; geschätzt ca. 500 Karten → knapp die Hälfte frei.
+- **Trennwände je Spiel und Erweiterung**, Griffmulde nicht unbedingt nötig (Diktat 2026-12-23).
+  Skizze des Nutzers: [draufsicht.jpeg](../images/draufsicht.jpeg) (Draufsicht, „recht rough“):
+  - Rechteck = Einsatz, eine **Mittelwand** teilt ihn in zwei Hälften (= die zwei Schächte).
+  - Linke Außenwand, beide Seiten der Mittelwand und rechte Außenwand tragen ein **Zickzack-Raster**
+    (Zähne über die ganze Schachttiefe); Vorder- und Rückwand haben keins.
+  - Die **Trennwand** ist ein loses Teil, im Querschnitt ein flacher Streifen mit **spitzen Enden**,
+    die in das Raster greifen. Trennwände liegen damit parallel zu den Karten und lassen sich in
+    Rasterschritten verschieben, je nach Kartenmenge.
+  - Deutung durch die Hauptsitzung, vom Nutzer zu bestätigen (Frage 1).
 
 - **[Vorschlag]** Getrennte Fächer für Tür- und Schatzkarten, dazu Platz für Erweiterungen.
 - **[Vorschlag]** Druckfertige STL plus editierbares Quellmodell im Repo (so steht es in der Repo-Beschreibung).
@@ -42,14 +51,21 @@ Hängt ab von: –
 
 ## Offene Fragen
 
-1. **„mind. 2/3 der Schächte abgedeckt“:** Heißt das, Griffmulden schneiden höchstens 1/3 der Schachtbreite (87 mm) aus?
-2. **Fächer:** zwei Schächte (Tür / Schatz) oder Trennwände je Spiel/Erweiterung (bis zu 8 Fächer)?
-3. **Freier Platz** (Skizze: knapp die Hälfte der Schächte leer, Karten können kippen): loser Schieber, feste Trennwände je Spiel/Erweiterung oder eigenes Fach für Würfel und Zähler?
-4. **Weitere Teile:** Würfel, Stufenzähler, Figuren mit in die Box?
-5. **Kartenmenge:** Stapeltiefe aller Tür- bzw. Schatzkarten in mm (oder Kartenzahl); mit oder ohne Hüllen?
+1. **Deutung der Skizze:** lose Trennwände mit spitzen Enden, die in ein senkrechtes Zickzack-Raster an
+   Außenwänden und Mittelwand greifen, verschiebbar in Rasterschritten. Stimmt das?
+2. **[Vorschlag] Maße der Trennwände und des Rasters** (alles Parameter, ADR 0005):
+   - Rasterabstand 4 mm, Zahntiefe 1,5 mm, Zähne als senkrechte Rippen (druckbar ohne Stütze)
+   - Trennwand 2 mm dick, so hoch wie die Schachtwände (40 mm), Spiel 0,3 mm im Raster
+   - Aufteilung: links Türkarten, rechts Schatzkarten, je Schacht 4 Fächer (Grundspiel + 3 Erw.)
+     → 3 Trennwände je Schacht, 6 Stück + 2 Ersatz
+   - Griffmulden: Parameter, Standard aus
+   Passt das, oder anders?
+3. **Weitere Teile:** Würfel, Stufenzähler, Figuren mit in die Box? (Sonst: nein.)
 
 Beantwortet: Innenmaße 184 × 131 × 64 mm · Karten 56 × 87 mm · hochkant auf der langen Kante,
-Wände ≥ 2/3 (ADR 0004) · Drucker egal, wird später gesucht (ADR 0004) · OpenSCAD (ADR 0005).
+Wände ≥ 2/3 (ADR 0004) · Drucker egal, wird später gesucht (ADR 0004) · OpenSCAD (ADR 0005) ·
+Trennwände je Spiel und Erweiterung, Griffmulde nicht nötig (Diktat 2026-12-23) · Kartenmenge: nicht
+mehr nötig, die verschiebbaren Trennwände gleichen sie aus (Kapazität ca. 830 Karten).
 
 ## Umsetzung
 
