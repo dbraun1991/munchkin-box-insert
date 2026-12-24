@@ -83,6 +83,7 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0001](0001-kartenhalter-fuer-die-box.md) | Kartenhalter für die Aufbewahrungsbox | – | Maße, Karten, CAD-Werkzeug offen |
+| [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung als Open Source auf Thingiverse | – | hängt ab von 0001; Lizenz offen |
 
 ## Umgesetzt
 
