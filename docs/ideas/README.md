@@ -67,7 +67,6 @@ flowchart TD
 
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
-| [0008](0008-agents-md-selbsttest-passprobe.md) | AGENTS.md: Selbsttest und Teststücke nachtragen | 3 | hängt ab von 0013, 0015 |
 
 ## In Arbeit
 
@@ -104,6 +103,7 @@ flowchart TD
 | [0013](0013-selbsttest-grenzen-aus-parametern.md) | Selbsttest: Box-Grenzen aus params.scad statt fest | 5 | 2026-12-26 · Boxwerte in der `DIM`-Ausgabe, Grenzen in `tests/check.sh` daraus berechnet, Selbsttest grün |
 | [0015](0015-selbsttest-veraltete-druckdateien.md) | Selbsttest: veraltete Druckdateien in `stl/` erkennen | 5 | 2026-12-26 · `tests/stl_compare.py`, Vergleich der fünf STL mit dem Modell in `tests/check.sh`, README-Satz, Selbsttest grün |
 | [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung auf Thingiverse: Upload-Paket bauen | 6 | 2026-12-26 · `thingiverse/build.sh` baut `dist/thingiverse/`, Beschreibung EN + DE, README-Abschnitt, Selbsttest grün; Hochladen macht der Nutzer |
+| [0008](0008-agents-md-selbsttest-passprobe.md) | AGENTS.md: Selbsttest und Teststücke nachtragen | 3 | 2026-12-26 · AGENTS.md „Structure“ und „Runner settings“ (Prüfungen, etwa 24 s), Selbsttest grün |
 
 ## Verworfen
 

@@ -20,9 +20,14 @@ CLAUDE.md            — imports this file, so every Claude Code session here re
 docs/ideas/          — German idea backlog: NNNN-kebab.md, README.md = backlog + template,
                        RUNNER.md = runner protocol (same in every project)
 src/                 — the OpenSCAD model (ADR 0010): params.scad (all dimensions), common.scad
-                       (shared rack geometry), insert.scad, divider.scad (one part each)
-stl/                 — generated print files; regenerate from src/, never edit by hand
-tests/               — self-test: check.sh (render + asserts), stl_bbox.py (bounding boxes)
+                       (shared rack geometry), insert.scad, divider.scad (one part each);
+                       test pieces cut out of them: test_rack.scad, test_divider.scad, test_frame.scad
+stl/                 — generated print files; regenerate from src/, never edit by hand:
+                       insert and divider as STL and 3MF, test pieces test-rack.stl,
+                       test-divider.stl, test-frame.stl
+tests/               — self-test: check.sh (runs everything), stl_bbox.py (bounding boxes, 3MF
+                       against STL), stl_compare.py (print files up to date), fit_probe.scad
+                       (helper model of the fit probe)
 docs/sketches/       — throwaway concept sketches (not the project model)
 docs/adrs/           — decision records, English (immutable once accepted)
 .claude/commands/runner.md — the /runner command
@@ -69,7 +74,7 @@ Read by `docs/ideas/RUNNER.md`. Keep them current.
 | ADR folder | `docs/adrs/` |
 | Backlog ADRs | runner: [ADR 0001](docs/adrs/0001-idea-backlog-with-runner-agent.md), director: [ADR 0002](docs/adrs/0002-main-session-directs-the-backlog.md), parallel waves + lock: [ADR 0003](docs/adrs/0003-runner-parallel-waves-and-lock.md) |
 | Safety net | git → runner commits each finished idea (`Idee NNNN: …`), never pushes |
-| Self-test | `tests/check.sh` — renders all parts headless (OpenSCAD 2021.01), checks asserts and STL bounding boxes; must print "Selbsttest grün" (about 15 s) |
+| Self-test | `tests/check.sh` — renders all parts and test pieces headless (OpenSCAD 2021.01) and checks: rendering and asserts, bounding boxes, 3MF against STL, print files in `stl/` up to date, fit probe (divider, counter probe ±1 mm, card); must print "Selbsttest grün" (about 24 s) |
 
 Files: `.claude/commands/runner.md` (`/runner`), `.claude/statusline.py` + `.claude/settings.json`
 (status line, writes `.runner/limits.json`), `.runner/` (usage + per-idea backup),
