@@ -1,6 +1,6 @@
 # 0002: Veröffentlichung als Open Source auf Thingiverse
 
-Status: Agent Ready · Value: 6 · Stand: 2026-12-24
+Status: Umgesetzt · Value: 6 · Stand: 2026-12-26
 Quelle: Diktat 2026-12-23 („Hinterher open source, sodass es bei thingiverse hochgeladen werden kann“)
 Berührt: neu: thingiverse/ (Skript, Beschreibung); .gitignore, README.md
 Konflikte: ADR 0010 (geteiltes Modell) — gelöst: Einzeldateien werden nur erzeugt, Quelle bleibt src/
@@ -67,4 +67,43 @@ selbst, der Runner bereitet nur die Dateien vor (Veröffentlichung ist eine Hand
 
 ## Umsetzung
 
-(trägt der Runner ein)
+2026-12-26, Runner (globaler Lauf). Es wurde nichts hochgeladen.
+
+**Geändert**
+
+- `thingiverse/build.sh` (neu): baut `dist/thingiverse/` komplett neu, rund 23 s.
+- `thingiverse/merge_scad.py` (neu): fügt `params.scad`, `common.scad` und das Teil zu einer Datei zusammen.
+- `thingiverse/beschreibung.md` (neu): Titel, Beschreibung EN + DE, Tags, Lizenz, Repo-Link.
+- `.gitignore`: `dist/`. `README.md`: Abschnitt „Auf Thingiverse hochladen“, `thingiverse/` in „Aufbau“.
+
+**Paket** (`dist/thingiverse/`)
+
+```
+beschreibung.md
+files/   insert.stl  divider.stl  test-rack.stl  test-divider.stl  test-frame.stl
+         insert.3mf  divider.3mf  insert.scad  divider.scad
+images/  insert.png  divider.png  test-rack.png  test-divider.png  test-frame.png
+```
+
+**Geprüft**
+
+- Ein Befehl: zweimal gebaut (einmal in einer Kopie, aus `/` gestartet), Ergebnis identisch, eine fremde Datei im
+  alten Paket war danach weg. `dist/` wird von git ignoriert.
+- Druckdateien: alle 5 STL und 2 3MF im Paket. Gegenprobe in einer Kopie mit geändertem `hex_bar`: Abbruch mit
+  „stl/insert.stl passt nicht zum Modell“, kein Paket bleibt liegen. Die 3MF werden wie im Selbsttest nur über die
+  Außenmaße mit der STL verglichen (Rohidee 0016).
+- Quellmodell: beide `.scad` ohne `include`/`use`, Parameter vorn. Das Skript rendert sie in je einem leeren Ordner und
+  vergleicht die Eckpunkte mit `stl/` (0,01 mm): gleich (3860 und 8 Eckpunkte).
+- Bilder: 5 PNG, je 1600 × 1200, alle angesehen: Teile vollständig im Bild, nur das Modell.
+- Texte und ehrlicher Stand: gegen README und Kriterien gelesen; der Hinweis „noch nicht gedruckt“ steht in beiden
+  Sprachen ganz oben, „inoffiziell“ / „unofficial“ in Titel und Text. Ist der Satz gedruckt, wird der Hinweis von Hand
+  angepasst (steht im README).
+- `tests/check.sh`: Selbsttest grün.
+
+**Nicht geprüft**
+
+- Der Customizer auf Thingiverse selbst. Dessen Entwicklerseite war nicht abrufbar (Zertifikat abgelaufen). Eine
+  [andere Quelle](https://dr-lex.be/3d-printing/customizer.html) berichtet, dass er nur ASCII-Zeichen verträgt und oft
+  nicht funktioniert; die `.scad` im Paket sind deshalb reines ASCII, das Skript prüft das.
+- Wie Thingiverse die Formatierung der Beschreibung darstellt; vor dem Veröffentlichen die Vorschau ansehen.
+- Die Bilder brauchen eine grafische Sitzung; ohne Bildschirm nicht getestet.

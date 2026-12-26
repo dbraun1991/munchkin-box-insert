@@ -111,6 +111,28 @@ Startwerte, **noch nicht im Druck erprobt**:
 
 Gewicht in PLA, massiv gerechnet: Einsatz ca. 101 g, je Trennwand ca. 14 g. Mit 15 % Infill wird es weniger.
 
+## Auf Thingiverse hochladen
+
+```sh
+thingiverse/build.sh
+```
+
+Der Befehl baut das Paket in `dist/thingiverse/` jedes Mal komplett neu (braucht OpenSCAD 2021.01, Python 3
+und für die Bilder eine grafische Sitzung). Er lädt nichts hoch. Sind die Dateien in `stl/` veraltet,
+bricht er mit einer Fehlermeldung ab. Hochladen von Hand:
+
+1. Auf [thingiverse.com](https://www.thingiverse.com/dbraun1991/designs) anmelden und ein neues Thing anlegen.
+2. Alle Dateien aus `dist/thingiverse/files/` hochladen (STL, 3MF, je eine eigenständige `.scad` für
+   Einsatz und Trennwand).
+3. Die Bilder aus `dist/thingiverse/images/` hochladen, `insert.png` als Titelbild.
+4. Titel, Beschreibung (englisch, dann deutsch) und Tags aus `dist/thingiverse/beschreibung.md` übernehmen,
+   als Lizenz CC BY („Creative Commons – Attribution“) wählen.
+5. Vorschau prüfen, dann veröffentlichen.
+
+Die Beschreibung sagt, dass noch nichts gedruckt ist. Sobald oben in „Stand“ „Voller Satz gedruckt und
+passt“ abgehakt ist, den Hinweis in [thingiverse/beschreibung.md](thingiverse/beschreibung.md) in beiden
+Sprachen anpassen und das Paket neu bauen.
+
 ## Aufbau
 
 ```
@@ -119,6 +141,7 @@ AGENTS.md      — Regeln für KI-Agenten (englisch)
 src/           — OpenSCAD-Modell: params.scad (alle Maße), Einsatz, Trennwand, Teststücke (test_*.scad)
 stl/           — druckfertige Dateien, aus src/ erzeugt (test-*.stl: Teststücke)
 tests/         — Selbsttest (check.sh)
+thingiverse/   — Upload-Paket für Thingiverse: Skript (build.sh) und Beschreibung
 docs/sketches/ — Wegwerf-Skizzen, nicht das Modell; dazu die Szene für das Beispielbild oben
 docs/images/   — Bilder und Renderings
 docs/adrs/     — Entscheidungen (englisch)
