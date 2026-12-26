@@ -80,7 +80,9 @@ slot_x = [rack_wall, 2 * rack_wall + slot_w];
 
 echo(str("DIM insert=", insert_l, " x ", insert_w, " x ", insert_h,
          " slot_w=", slot_w, " tip_gap=", tip_gap, " slot_d=", slot_d,
-         " card_angle=", card_angle, " wall_height=", wall_height));
+         " card_angle=", card_angle, " wall_height=", wall_height,
+         " box_length=", box_length, " box_width=", box_width, " box_height=", box_height,
+         " box_clearance=", box_clearance));
 
 // ---------- parameter checks ----------
 assert(insert_l <= box_length - 2 * box_clearance,

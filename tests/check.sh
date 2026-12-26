@@ -55,6 +55,20 @@ render() {
 # value KEY from the DIM echo line of a log
 dim() { grep -o "DIM .*" "$tmp/$1.log" | grep -oE "$2=[0-9.e+-]+" | head -1 | cut -d= -f2; }
 
+# box_check NAME: the part must fit the box; the limits come from the DIM line of its own log
+# (idea 0013): inside length and width - 2 x box_clearance, height = box_height.
+# A missing value makes python3 fail, so the check turns red instead of passing.
+box_check() {
+    local limits
+    limits="$(python3 -c 'import sys
+l, w, h, c = map(float, sys.argv[1:])
+print(l - 2 * c, w - 2 * c, h)' \
+        "$(dim "$1" box_length)" "$(dim "$1" box_width)" "$(dim "$1" box_height)" "$(dim "$1" box_clearance)")" \
+        || { echo "FAIL $1: box values missing in the DIM line"; return 1; }
+    # shellcheck disable=SC2086  # three numbers, split on purpose
+    python3 "$here/stl_bbox.py" insert "$tmp/$1.stl" $limits
+}
+
 # 1. default parameters: the two printed parts (ADR 0009: one divider, one tooth;
 #    ADR 0011: one form only, angled, no parallel or herringbone cases) and the test pieces
 #    (idea 0009)
@@ -63,17 +77,17 @@ for part in insert divider test_rack test_divider test_frame; do
 done
 finish
 
-# 2. bounding boxes: insert fits the box (inside 184 x 131 x 64, 0.5 mm per side),
+# 2. bounding boxes: insert fits the box (limits from params.scad, idea 0013),
 #    the divider fits into a slot, the fit frame (idea 0009) fits the box like the insert
 if [ -s "$tmp/insert.stl" ]; then
-    python3 "$here/stl_bbox.py" insert "$tmp/insert.stl" 183 130 64 || fail=1
+    box_check insert || fail=1
 fi
 if [ -s "$tmp/divider.stl" ]; then
     python3 "$here/stl_bbox.py" divider "$tmp/divider.stl" \
         "$(dim divider slot_w)" "$(dim divider card_angle)" "$(dim divider wall_height)" "$(dim divider slot_d)" || fail=1
 fi
 if [ -s "$tmp/test_frame.stl" ]; then
-    python3 "$here/stl_bbox.py" insert "$tmp/test_frame.stl" 183 130 64 || fail=1
+    box_check test_frame || fail=1
 fi
 
 # delivered print files (idea 0011): 3MF and STL of a part have the same bounding box
