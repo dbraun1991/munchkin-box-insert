@@ -68,7 +68,6 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0002](0002-veroeffentlichung-thingiverse.md) | Veröffentlichung auf Thingiverse: Upload-Paket bauen | 6 | hängt ab von 0013, 0015; Hochladen macht der Nutzer |
-| [0015](0015-selbsttest-veraltete-druckdateien.md) | Selbsttest: veraltete Druckdateien in `stl/` erkennen | 5 | nach 0013 (gleiche Datei) |
 | [0008](0008-agents-md-selbsttest-passprobe.md) | AGENTS.md: Selbsttest und Teststücke nachtragen | 3 | hängt ab von 0013, 0015 |
 
 ## In Arbeit
@@ -86,6 +85,7 @@ flowchart TD
 | # | Idee | Value | Hinweis |
 |---|---|---|---|
 | [0014](0014-trennwand-spielraum-clearance.md) | Trennwand: wenig Spielraum bei `divider_clearance` | – | nach dem Probedruck entscheiden |
+| [0016](0016-selbsttest-3mf-gegen-modell.md) | Selbsttest: 3MF-Dateien genauer prüfen | – | bisher nur Außenmaße gegen STL |
 
 ## Umgesetzt
 
@@ -101,6 +101,7 @@ flowchart TD
 | [0010](0010-druckeinstellungen-und-status.md) | README: Druckeinstellungen und Status-Checkliste | 6 | 2026-12-24 · README „Druckeinstellungen“ (noch nicht erprobt) und Checkliste in „Stand“, Selbsttest grün |
 | [0011](0011-3mf-dateien.md) | Druckdateien zusätzlich als 3MF | 4 | 2026-12-24 · `stl/insert.3mf`, `stl/divider.3mf`, Vergleich mit STL in `tests/check.sh`, README-Befehle, Selbsttest grün |
 | [0013](0013-selbsttest-grenzen-aus-parametern.md) | Selbsttest: Box-Grenzen aus params.scad statt fest | 5 | 2026-12-26 · Boxwerte in der `DIM`-Ausgabe, Grenzen in `tests/check.sh` daraus berechnet, Selbsttest grün |
+| [0015](0015-selbsttest-veraltete-druckdateien.md) | Selbsttest: veraltete Druckdateien in `stl/` erkennen | 5 | 2026-12-26 · `tests/stl_compare.py`, Vergleich der fünf STL mit dem Modell in `tests/check.sh`, README-Satz, Selbsttest grün |
 
 ## Verworfen
 

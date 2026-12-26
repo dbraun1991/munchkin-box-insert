@@ -71,6 +71,9 @@ Für den ganzen Satz:
   [src/params.scad](src/params.scad); dort werden sie geändert und gelten dann für Einsatz und
   Trennwand gleichermaßen. Gemeinsame Geometrie (Zahnraster) liegt in `src/common.scad`.
 
+Nach Änderungen an `src/params.scad` müssen die Dateien in `stl/` neu erzeugt werden, sonst ist der
+Selbsttest rot.
+
 Druckdateien (STL und 3MF) neu erzeugen (OpenSCAD 2021.01 oder neuer):
 
 ```sh

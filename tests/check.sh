@@ -4,6 +4,7 @@
 # Idea 0005: fit probe (tests/fit_probe.scad) — divider and card in the insert must not overlap it,
 # a divider moved 1 mm along the wall must.
 # Idea 0011: the 3MF print files in stl/ must have the same bounding box as the STL files.
+# Idea 0015: the STL files in stl/ must match the freshly rendered ones, so forgotten re-exports turn red.
 # Idea 0009: also renders the three test pieces; independent renders run in parallel, at most
 # max_jobs at a time.
 # Usage: tests/check.sh   (from anywhere; needs openscad and python3)
@@ -94,6 +95,23 @@ fi
 for part in insert divider; do
     python3 "$here/stl_bbox.py" same "$here/../stl/$part.stl" "$here/../stl/$part.3mf" || fail=1
 done
+
+# delivered STL files are up to date (idea 0015): same vertices as the renders from step 1.
+# A part that failed to render is already red and has nothing to compare with.
+stale=0
+for part in insert divider test_rack test_divider test_frame; do
+    [ -s "$tmp/$part.stl" ] || continue
+    file="${part/_/-}.stl"
+    if [ ! -f "$here/../stl/$file" ]; then
+        echo "FAIL stl/$file is missing"; stale=1
+    elif ! python3 "$here/stl_compare.py" "$here/../stl/$file" "$tmp/$part.stl"; then
+        echo "FAIL stl/$file does not match the model"; stale=1
+    fi
+done
+if [ "$stale" -ne 0 ]; then
+    echo "     Regenerate the print files: commands in README.md, section \"Drucken\""
+    fail=1
+fi
 
 # 3. fit probe (idea 0005): tests/fit_probe.scad renders insert ∩ probe from the model itself.
 #    Empty means CGAL reports only the outer volume ("Volumes: 1"); faces that merely touch
